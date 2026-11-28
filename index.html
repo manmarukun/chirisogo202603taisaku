@@ -1,0 +1,3115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>地理総合 第3回一斉テスト 暗記メーカー最適化教材</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Haven base tokens */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Semantic & card-category tokens */
+      --positive: #246846;
+      --warning: #8f5c14;
+      --focus: #3c5a6e;
+
+      /* Blue theme: Term Q&A cards */
+      --term-bg: #f4f8fc;
+      --term-border: #bdd2e8;
+      --term-accent: #1d5b8c;
+      --term-badge-bg: #dfecf8;
+      --term-badge-text: #154266;
+
+      /* Purple theme: 4-choice Quiz cards */
+      --quiz-bg: #f7f4fc;
+      --quiz-border: #d4c3ea;
+      --quiz-accent: #5b3794;
+      --quiz-badge-bg: #ebe1f8;
+      --quiz-badge-text: #40226e;
+
+      /* Green theme: Essay cards */
+      --essay-bg: #f3f9f5;
+      --essay-border: #bad9c6;
+      --essay-accent: #226644;
+      --essay-badge-bg: #ddf0e4;
+      --essay-badge-text: #16472e;
+
+      /* Quiz feedback */
+      --correct-bg: #e5f4ec;
+      --correct-border: #4f9d73;
+      --correct-text: #144b2e;
+      --wrong-bg: #fbeceb;
+      --wrong-border: #cf7268;
+      --wrong-text: #85261d;
+
+      /* SVG diagram tokens */
+      --sea-light: #e6f0f7;
+      --sea-deep: #c5dceb;
+      --land-fill: #e3ebe2;
+      --land-stroke: #5b735e;
+      --reef-fill: #c98664;
+      --reef-stroke: #96573a;
+      --magma-fill: #d4724a;
+      --plate-fill: #d6dde2;
+      --plate-stroke: #4c6475;
+      --sediment-fill: #e8dec8;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans JP', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Noto Sans JP', 'Outfit', sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      --subhead-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Header */
+    .app-header {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 700; }
+    .subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    /* Stats strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+    .stat-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .stat-value {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .stat-sub {
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xs);
+    }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .tab-count {
+      font-size: var(--label-size);
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn.is-active .tab-count {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    /* Tab Panels */
+    .tab-panel { display: none; }
+    .tab-panel.is-active {
+      display: grid;
+      gap: var(--space-lg);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Control Bar */
+    .control-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .field select,
+    .field input[type="text"] {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .field select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container-high); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); }
+    .btn-term {
+      background: var(--term-accent);
+      color: var(--on-primary);
+      border-color: var(--term-accent);
+    }
+    .btn-quiz {
+      background: var(--quiz-accent);
+      color: var(--on-primary);
+      border-color: var(--quiz-accent);
+    }
+    .btn-essay {
+      background: var(--essay-accent);
+      color: var(--on-primary);
+      border-color: var(--essay-accent);
+    }
+    .btn-danger-outline {
+      color: var(--error);
+      border-color: var(--error);
+      background: var(--surface-container-low);
+    }
+    .btn-danger-outline:hover { background: var(--wrong-bg); }
+
+    /* Card Grids & Thematic Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .single-column-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Blue Card: Term Q&A */
+    .term-card {
+      background: var(--term-bg);
+      border: 1px solid var(--term-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .badge-term {
+      background: var(--term-badge-bg);
+      color: var(--term-badge-text);
+    }
+    .badge-quiz {
+      background: var(--quiz-badge-bg);
+      color: var(--quiz-badge-text);
+    }
+    .badge-essay {
+      background: var(--essay-badge-bg);
+      color: var(--essay-badge-text);
+    }
+    .card-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-question {
+      margin: 0;
+      font-weight: 500;
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+    }
+    .answer-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--term-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .answer-box.is-hidden .answer-reveal { display: none; }
+    .answer-mask-btn {
+      width: 100%;
+      min-height: 44px;
+      background: var(--term-badge-bg);
+      color: var(--term-badge-text);
+      border: 1px dashed var(--term-border);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .answer-box:not(.is-hidden) .answer-mask-btn { display: none; }
+    .answer-term-text {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--term-accent);
+      margin: 0;
+    }
+    .answer-exp {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--term-border);
+      padding-top: var(--space-sm);
+    }
+    .mastery-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mastery-btn.is-mastered {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    /* Purple Card: 4-Choice Quiz */
+    .quiz-card {
+      background: var(--quiz-bg);
+      border: 1px solid var(--quiz-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      appearance: none;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--quiz-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--quiz-badge-bg);
+    }
+    .choice-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+    .choice-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+    .choice-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--quiz-badge-bg);
+      color: var(--quiz-badge-text);
+      font-size: var(--label-size);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--quiz-accent);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+    }
+    .quiz-feedback.is-correct { border-left-color: var(--correct-border); }
+    .quiz-feedback.is-wrong { border-left-color: var(--wrong-border); }
+
+    /* Green Card: Essay (3 Patterns) */
+    .essay-card {
+      background: var(--essay-bg);
+      border: 1px solid var(--essay-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .essay-patterns {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .pattern-block {
+      background: var(--surface-container-low);
+      border: 1px solid var(--essay-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .pattern-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--essay-accent);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .essay-full-text {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+    .cloze-text {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.9;
+      color: var(--on-surface);
+    }
+    .cloze-blank {
+      display: inline-block;
+      min-width: 5.5em;
+      padding: 0 var(--space-sm);
+      margin: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px dashed var(--essay-accent);
+      background: var(--essay-badge-bg);
+      color: var(--essay-badge-text);
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      min-height: 32px;
+      line-height: 1.6;
+    }
+    .cloze-blank.is-revealed {
+      border-style: solid;
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    /* CSV Section */
+    .csv-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .csv-textarea {
+      width: 100%;
+      min-height: 240px;
+      padding: var(--space-md);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .csv-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .status-toast {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.5em;
+    }
+
+    /* Word Bank & Diagrams */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .word-bank-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .word-chip {
+      appearance: none;
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .word-chip:hover, .word-chip.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .word-detail-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* SVG Diagram Styling (token-only, no inline hex) */
+    .diagram-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--sea-light);
+    }
+    .svg-sea-deep { fill: var(--sea-deep); }
+    .svg-land { fill: var(--land-fill); stroke: var(--land-stroke); stroke-width: 2; }
+    .svg-reef { fill: var(--reef-fill); stroke: var(--reef-stroke); stroke-width: 1.5; }
+    .svg-magma { fill: var(--magma-fill); }
+    .svg-plate { fill: var(--plate-fill); stroke: var(--plate-stroke); stroke-width: 1.5; }
+    .svg-sediment { fill: var(--sediment-fill); stroke: var(--outline); stroke-width: 1; }
+    .svg-line-primary { stroke: var(--primary); stroke-width: 2; fill: none; }
+    .svg-line-dashed { stroke: var(--error); stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+    .svg-line-accent { stroke: var(--essay-accent); stroke-width: 2; fill: none; }
+    .svg-dot-accent { fill: var(--error); }
+    .svg-dot-primary { fill: var(--primary); }
+    .svg-text { fill: var(--on-surface); font-family: var(--font-body); font-size: 12px; font-weight: 600; }
+    .svg-text-sub { fill: var(--on-surface-variant); font-family: var(--font-body); font-size: 11px; }
+
+    /* Step interactive controls for diagrams */
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .step-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .step-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .app-header, .control-panel, .essay-card, .csv-panel, .panel, .diagram-card { padding: var(--space-md); }
+      .tab-btn { flex: 1 1 auto; justify-content: center; font-size: var(--label-size); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header & Progress Overview -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <p class="kicker">地理総合 第3回一斉テスト対策 / 暗記メーカー最適化教材</p>
+          <h1 class="headline"><strong>地理総合</strong> 一問一答・4択・記述 完全攻略</h1>
+          <p class="subtitle">プリント全43問（計算問題除外）を「1問＝1解答」の一問一答、4択演習、長文・穴埋め・4択の3パターン記述、暗記メーカー用CSVへと再構成しました。</p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-danger-outline" id="btn-reset-all" onclick="handleResetProgress(this)">学習記録をリセット</button>
+        </div>
+      </div>
+
+      <div class="stats-row" aria-label="学習進捗サマリー">
+        <div class="stat-tile">
+          <span class="stat-label">✅ 一問一答 習得数</span>
+          <span class="stat-value" id="stat-term-mastered">0 / 0</span>
+          <span class="stat-sub" id="stat-term-pct">進捗率 0%</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">❓ 4択問題 正答数</span>
+          <span class="stat-value" id="stat-quiz-score">0 / 0</span>
+          <span class="stat-sub" id="stat-quiz-pct">正答率 0%</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">📝 記述問題 収録数</span>
+          <span class="stat-value" id="stat-essay-total">18問</span>
+          <span class="stat-sub">長文・穴埋め・4択 3形式</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">📦 CSVエクスポート</span>
+          <span class="stat-value" id="stat-csv-ready">対応済</span>
+          <span class="stat-sub">一問一答 / 4択 2形式</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Tab Navigation -->
+    <nav class="tab-bar" role="tablist" aria-label="学習モード切り替え">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" id="tab-btn-terms" onclick="switchTab('terms')">
+        <span>✅ 一問一答カード</span>
+        <span class="tab-count" id="count-terms">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-quiz" onclick="switchTab('quiz')">
+        <span>❓ 用語4択</span>
+        <span class="tab-count" id="count-quiz">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-essays" onclick="switchTab('essays')">
+        <span>📝 記述問題（長文・穴埋め・4択）</span>
+        <span class="tab-count" id="count-essays">18</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-csv" onclick="switchTab('csv')">
+        <span>📄 CSVデータ</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-diagrams" onclick="switchTab('diagrams')">
+        <span>🗺️ 穴埋め候補＆図表</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: 一問一答カード -->
+    <section id="panel-terms" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-terms">
+      <div class="control-panel">
+        <div class="control-group">
+          <div class="field">
+            <label for="filter-term-cat">分野フィルター</label>
+            <select id="filter-term-cat" onchange="renderTerms()">
+              <option value="all">すべての分野</option>
+              <option value="日本の領土・離島">日本の領土・離島（問1〜11）</option>
+              <option value="北方領土・歴史・交通">北方領土・歴史・交通（問12〜27）</option>
+              <option value="プレート・地形・石灰石">プレート・地形・石灰石（問28〜36）</option>
+              <option value="世界地誌・海洋">世界地誌・海洋（問37〜43）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-term-status">習得状態</label>
+            <select id="filter-term-status" onchange="renderTerms()">
+              <option value="all">すべて表示</option>
+              <option value="unmastered">未習得のみ</option>
+              <option value="mastered">習得済みのみ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="search-term">キーワード検索</label>
+            <input type="text" id="search-term" placeholder="例：与那国島、付加体..." oninput="renderTerms()">
+          </div>
+        </div>
+        <div class="control-group">
+          <button type="button" class="btn btn-term" onclick="toggleAllTermAnswers(true)">すべて答えを表示</button>
+          <button type="button" class="btn" onclick="toggleAllTermAnswers(false)">すべて答えを隠す</button>
+        </div>
+      </div>
+
+      <div id="terms-container" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 2: 用語4択 -->
+    <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-quiz">
+      <div class="control-panel">
+        <div class="control-group">
+          <div class="field">
+            <label for="filter-quiz-cat">出題分野</label>
+            <select id="filter-quiz-cat" onchange="renderQuizList()">
+              <option value="all">すべての分野（全問）</option>
+              <option value="日本の領土・離島">日本の領土・離島（問1〜11）</option>
+              <option value="北方領土・歴史・交通">北方領土・歴史・交通（問12〜27）</option>
+              <option value="プレート・地形・石灰石">プレート・地形・石灰石（問28〜36）</option>
+              <option value="世界地誌・海洋">世界地誌・海洋（問37〜43）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quiz-mode">表示モード</label>
+            <select id="quiz-mode" onchange="renderQuizList()">
+              <option value="all">一覧演習モード</option>
+              <option value="random10">ランダム10問テスト</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <button type="button" class="btn btn-quiz" onclick="reshuffleQuizzes()">選択肢と出題をシャッフル</button>
+          <button type="button" class="btn" onclick="clearQuizAnswers()">4択の解答をクリア</button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="single-column-grid"></div>
+    </section>
+
+    <!-- TAB 3: 記述問題（長文・穴埋め・4択） -->
+    <section id="panel-essays" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-essays">
+      <div class="control-panel">
+        <div class="control-group">
+          <div class="field">
+            <label for="filter-essay-cat">記述分野フィルター</label>
+            <select id="filter-essay-cat" onchange="renderEssays()">
+              <option value="all">すべての記述問題（18問）</option>
+              <option value="日本の領土・離島">日本の領土・離島</option>
+              <option value="北方領土・歴史・交通">北方領土・歴史・交通</option>
+              <option value="プレート・地形・石灰石">プレート・地形・石灰石</option>
+              <option value="世界地誌・海洋">世界地誌・海洋</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-group">
+          <button type="button" class="btn btn-essay" onclick="toggleAllCloze(true)">全穴埋めを表示</button>
+          <button type="button" class="btn" onclick="toggleAllCloze(false)">全穴埋めを隠す</button>
+        </div>
+      </div>
+
+      <div id="essays-container" class="single-column-grid"></div>
+    </section>
+
+    <!-- TAB 4: CSVデータ -->
+    <section id="panel-csv" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-csv">
+      <div class="csv-panel">
+        <h2 class="section-title">暗記メーカー（Anki Maker）用 CSVデータ出力</h2>
+        <p class="subtitle">テキストエリアから直接コピーするか、CSVファイルとしてダウンロードして暗記メーカーへインポートできます。一問一答（<code>question,answers,explanation</code>）と4択問題用CSVの2種類を用意しています。</p>
+
+        <div class="control-group">
+          <div class="field">
+            <label for="csv-type-select">出力データ種別</label>
+            <select id="csv-type-select" onchange="updateCsvPreview()">
+              <option value="terms">① 一問一答 用語問題CSV（question,answers,explanation）</option>
+              <option value="quiz-terms">② 用語4択問題CSV（暗記メーカー選択問題形式）</option>
+              <option value="quiz-essays">③ 記述4択問題CSV（暗記メーカー選択問題形式）</option>
+              <option value="quiz-all">④ 全4択問題統合CSV（用語4択＋記述4択）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="csv-format-select">4択CSV列フォーマット</label>
+            <select id="csv-format-select" onchange="updateCsvPreview()">
+              <option value="ankimaker">暗記メーカー形式（question,answers,choice1,choice2,choice3,choice4,explanation）</option>
+              <option value="simple">シンプル形式（問題,正解,ダミー1,ダミー2,ダミー3,解説）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="csv-toolbar">
+          <div class="control-group">
+            <button type="button" class="btn btn-primary" onclick="copyCsvToClipboard()">CSVをクリップボードにコピー</button>
+            <button type="button" class="btn" onclick="downloadCsvFile()">CSVファイルをダウンロード</button>
+          </div>
+          <span class="status-toast" id="csv-status-msg" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="csv-output-area">生成されたCSVプレビュー（行数: <span id="csv-row-count">0</span>件）</label>
+          <textarea id="csv-output-area" class="csv-textarea" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 穴埋め候補＆図表 -->
+    <section id="panel-diagrams" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-diagrams">
+      <!-- 語群リスト -->
+      <div class="panel">
+        <h2 class="section-title">重要キーワード・穴埋め候補一覧（クリックで解説表示）</h2>
+        <p class="subtitle">テストに出題される全用語を分野別に一覧化しています。用語をクリックすると下に問題・解説が表示されます。</p>
+        <div class="field">
+          <label for="wordbank-cat">表示分野</label>
+          <select id="wordbank-cat" onchange="renderWordBank()">
+            <option value="all">すべて</option>
+            <option value="日本の領土・離島">日本の領土・離島</option>
+            <option value="北方領土・歴史・交通">北方領土・歴史・交通</option>
+            <option value="プレート・地形・石灰石">プレート・地形・石灰石</option>
+            <option value="世界地誌・海洋">世界地誌・海洋</option>
+          </select>
+        </div>
+        <div id="word-bank-grid" class="word-bank-grid"></div>
+        <div id="word-detail-box" class="word-detail-box">
+          用語チップをクリックすると、ここに対応する設問と解説が表示されます。
+        </div>
+      </div>
+
+      <!-- 図表1: サンゴ礁の発達過程 -->
+      <div class="diagram-card">
+        <h2 class="section-title">図解1：サンゴ礁の3段階発達モデル（問6・問7・問8）</h2>
+        <p class="subtitle">海面の相対的上昇と火山の沈水により、裾礁 ⇒ 堡礁 ⇒ 環礁の順で変化します。ボタンで段階を切り替えられます。</p>
+        <div class="step-pills" role="group" aria-label="サンゴ礁段階選択">
+          <button type="button" class="step-pill is-active" id="reef-btn-0" onclick="setReefStage(0)">① 裾礁（きょしょう）</button>
+          <button type="button" class="step-pill" id="reef-btn-1" onclick="setReefStage(1)">② 堡礁（ほしょう）</button>
+          <button type="button" class="step-pill" id="reef-btn-2" onclick="setReefStage(2)">③ 環礁（かんしょう）</button>
+        </div>
+        <svg class="diagram-svg" viewBox="0 0 640 240" aria-label="サンゴ礁の断面変化図">
+          <rect x="0" y="95" width="640" height="145" class="svg-sea-deep"></rect>
+          <line x1="0" y1="95" x2="640" y2="95" class="svg-line-primary"></line>
+          <text x="16" y="85" class="svg-text-sub">海面</text>
+          <!-- Island & Coral dynamically updated via JS attributes -->
+          <polygon id="reef-island" points="210,240 280,55 360,55 430,240" class="svg-land"></polygon>
+          <path id="reef-coral-left" d="M250,95 L265,95 L252,145 L235,145 Z" class="svg-reef"></path>
+          <path id="reef-coral-right" d="M375,95 L390,95 L405,145 L388,145 Z" class="svg-reef"></path>
+          <text id="reef-stage-label" x="320" y="34" text-anchor="middle" class="svg-text">① 裾礁：島の周囲に直接サンゴ礁が発達</text>
+          <text id="reef-lagoon-label" x="320" y="218" text-anchor="middle" class="svg-text-sub">例：沖縄のリーフなど</text>
+        </svg>
+      </div>
+
+      <!-- 図表2: プレート境界と付加体 -->
+      <div class="diagram-card">
+        <h2 class="section-title">図解2：海洋プレートの沈み込みと付加体・海嶺・ホットスポット（問28〜33）</h2>
+        <p class="subtitle">海嶺（広がる境界）で生まれた海洋プレート上の石灰岩（生物礁）や砂泥は、海溝で大陸プレートの下へ沈み込む際、はぎ取られて「付加体」として大陸側に付け加えられます。</p>
+        <svg class="diagram-svg" viewBox="0 0 680 260" aria-label="プレート境界と付加体の断面図">
+          <rect x="0" y="90" width="680" height="170" class="svg-sea-deep"></rect>
+          <line x1="0" y1="90" x2="680" y2="90" class="svg-line-primary"></line>
+          <!-- Spreading ridge (left) -->
+          <path d="M20,240 L75,135 L110,135 L165,240 Z" class="svg-plate"></path>
+          <path d="M84,260 L92,135 L102,260 Z" class="svg-magma"></path>
+          <text x="92" y="122" text-anchor="middle" class="svg-text">海嶺（広がる境界）</text>
+          <!-- Hotspot seamount -->
+          <polygon points="220,210 250,115 270,115 300,210" class="svg-plate"></polygon>
+          <path d="M245,115 Q260,102 275,115" class="svg-reef"></path>
+          <circle cx="260" cy="242" r="10" class="svg-magma"></circle>
+          <text x="260" y="102" text-anchor="middle" class="svg-text">海山＋石灰岩</text>
+          <text x="260" y="226" text-anchor="middle" class="svg-text-sub">ホットスポット</text>
+          <!-- Oceanic plate -->
+          <polygon points="150,210 380,210 470,260 150,260" class="svg-plate"></polygon>
+          <text x="340" y="242" text-anchor="middle" class="svg-text-sub">海洋プレート（沈み込む）→</text>
+          <!-- Accretionary prism (付加体) -->
+          <polygon points="380,210 420,140 475,140 455,210" class="svg-sediment"></polygon>
+          <text x="422" y="130" text-anchor="middle" class="svg-text">付加体（石灰石・砂泥）</text>
+          <!-- Continental plate -->
+          <polygon points="455,210 475,140 520,70 680,70 680,260 470,260" class="svg-land"></polygon>
+          <text x="580" y="150" text-anchor="middle" class="svg-text">大陸プレート</text>
+          <text x="580" y="170" text-anchor="middle" class="svg-text-sub">（せばまる境界・日本列島）</text>
+        </svg>
+      </div>
+
+      <!-- 図表3: 日本の四端とEEZ・大陸棚 -->
+      <div class="diagram-card">
+        <h2 class="section-title">図解3：日本の四端・排他的経済水域（EEZ）と大陸棚延長（問1・問2・問43）</h2>
+        <div class="card-grid">
+          <div class="panel">
+            <h3 class="section-title">日本の東西南北端と最端学校</h3>
+            <p class="answer-exp"><strong>最北端：</strong>択捉島（北緯45度33分）／ 最北の学校：稚内市立大岬小学校</p>
+            <p class="answer-exp"><strong>最東端：</strong>南鳥島（東経153度59分）／ 最東の学校：根室市立歯舞義務教育学校</p>
+            <p class="answer-exp"><strong>最南端：</strong>沖ノ鳥島（北緯20度26分）／ 最南の学校：竹富町立波照間小中学校</p>
+            <p class="answer-exp"><strong>最西端：</strong>与那国島（東経122度56分）／ 最西の学校：竹富町立与那国中学校</p>
+          </div>
+          <svg class="diagram-svg" viewBox="0 0 420 220" aria-label="大陸棚とEEZの断面図">
+            <rect x="0" y="70" width="420" height="150" class="svg-sea-deep"></rect>
+            <line x1="0" y1="70" x2="420" y2="70" class="svg-line-primary"></line>
+            <polygon points="0,35 70,35 90,70 190,85 260,165 420,175 420,220 0,220" class="svg-land"></polygon>
+            <line x1="70" y1="55" x2="115" y2="55" class="svg-line-accent"></line>
+            <text x="92" y="48" text-anchor="middle" class="svg-text-sub">領海12海里</text>
+            <line x1="70" y1="40" x2="290" y2="40" class="svg-line-primary"></line>
+            <text x="180" y="32" text-anchor="middle" class="svg-text">排他的経済水域（200海里）</text>
+            <line x1="290" y1="52" x2="380" y2="52" class="svg-line-dashed"></line>
+            <text x="335" y="45" text-anchor="middle" class="svg-text-sub">大陸棚延長(最大350海里)</text>
+            <text x="145" y="105" text-anchor="middle" class="svg-text">大陸棚（水深200m以浅）</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA 1: 一問一答用語問題（1問＝1解答を徹底・計算問題除外）
+       ========================================================================= */
+    const TERMS_DATA = [
+      {
+        id: `t01`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問1`,
+        question: `現在の日本の領土において、北緯45度33分に位置する最北端の島はどこか。`,
+        answer: `択捉島`,
+        dummies: [`国後島`, `利尻島`, `礼文島`],
+        explanation: `日本の最北端の島は北緯45度33分の択捉島（北方四島）です。なお北海道本土側の最北端は稚内市の宗谷岬です。`
+      },
+      {
+        id: `t02`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問1`,
+        question: `現在の日本の領土において、東経153度59分に位置する最東端の島はどこか。`,
+        answer: `南鳥島`,
+        dummies: [`沖ノ鳥島`, `父島`, `硫黄島`],
+        explanation: `東京都小笠原村に属する南鳥島（マーカス島）が日本最東端です。気象庁や自衛隊員が交代で常駐しています。`
+      },
+      {
+        id: `t03`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問1`,
+        question: `現在の日本の領土において、北緯20度26分に位置する最南端の島はどこか。`,
+        answer: `沖ノ鳥島`,
+        dummies: [`南鳥島`, `波照間島`, `与論島`],
+        explanation: `東京都小笠原村に属する沖ノ鳥島が日本最南端の島です。環礁であり、水没を防ぐ護岸工事が行われています。`
+      },
+      {
+        id: `t04`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問1`,
+        question: `現在の日本の領土において、東経122度56分に位置する最西端の島はどこか。`,
+        answer: `与那国島`,
+        dummies: [`石垣島`, `波照間島`, `西表島`],
+        explanation: `沖縄県八重山郡与那国町にある与那国島が日本最西端です。東京から約2,000km離れています。`
+      },
+      {
+        id: `t05`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問1`,
+        question: `与那国島から約111km西に位置し、石垣島（約127km）よりも近く、年に数日の好天時に海の向こうに見える地域はどこか。`,
+        answer: `台湾`,
+        dummies: [`沖縄本島`, `宮古島`, `フィリピン`],
+        explanation: `与那国島は台湾との距離が約111kmで、沖縄県内の主要島である石垣島（約127km）や那覇（約500km）より台湾に近いです。`
+      },
+      {
+        id: `t06`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問1`,
+        question: `2016年3月に与那国島に開設され、約160人の隊員が沿岸監視隊として船舶や航空機を監視している防衛拠点は何か。`,
+        answer: `陸上自衛隊与那国駐屯地`,
+        dummies: [`海上自衛隊石垣基地`, `航空自衛隊那覇基地`, `海上保安庁宮古島署`],
+        explanation: `2015年2月の住民投票（賛成632票、反対445票）を経て、2016年3月に陸上自衛隊与那国駐屯地が開設されました。`
+      },
+      {
+        id: `t07`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問1`,
+        question: `与那国島がロケ地となり、現在もロケセットが観光名所となっているテレビドラマのタイトルは何か。`,
+        answer: `Dr.コトー診療所`,
+        dummies: [`ちゅらさん`, `海猿`, `島の先生`],
+        explanation: `離島医療を描いたドラマ「Dr.コトー診療所」の撮影が行われ、志木那島診療所のオープンセットが観光名所になっています。`
+      },
+      {
+        id: `t08`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問2`,
+        question: `日本最北の学校である「（　）市立大岬小学校」の空欄に入る市名は何か。`,
+        answer: `稚内`,
+        dummies: [`根室`, `紋別`, `網走`],
+        explanation: `北海道稚内市にある稚内市立大岬小学校が、現在の日本最北端の学校です。`
+      },
+      {
+        id: `t09`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問2`,
+        question: `日本最東の学校である「（　）市立歯舞義務教育学校」の空欄に入る市名は何か。`,
+        answer: `根室`,
+        dummies: [`稚内`, `釧路`, `羅臼`],
+        explanation: `北海道根室市にある根室市立歯舞義務教育学校が日本最東端の学校です。`
+      },
+      {
+        id: `t10`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問2`,
+        question: `日本最南の有人島にあり、島名がそのまま付けられた日本最南の学校「竹富町立（　）小中学校」の空欄に入る島名は何か。`,
+        answer: `波照間`,
+        dummies: [`与那国`, `西表`, `小浜`],
+        explanation: `日本最南端の有人島は波照間島であり、竹富町立波照間小中学校が日本最南端の学校です。`
+      },
+      {
+        id: `t11`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問2`,
+        question: `日本最西端の学校である「竹富町立（　）中学校」の空欄に入る島名は何か。（※与那国町立の名称前身・プリント表記準拠）`,
+        answer: `与那国`,
+        dummies: [`波照間`, `黒島`, `石垣`],
+        explanation: `日本最西端の与那国島にある中学校は与那国中学校（プリント表記では竹富町立与那国中学校）です。`
+      },
+      {
+        id: `t12`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問3`,
+        question: `サンフランシスコ平和条約が発効し、日本が国際社会に復帰して独立を達成した年月日はいつか。`,
+        answer: `1952年4月28日`,
+        dummies: [`1951年9月8日`, `1945年8月15日`, `1972年5月15日`],
+        explanation: `1951年9月8日に署名されたサンフランシスコ平和条約は、翌1952年4月28日に発効し、日本は主権を回復しました。`
+      },
+      {
+        id: `t13`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問3`,
+        question: `サンフランシスコ平和条約で日本が朝鮮に関して放棄した島は、済州島、巨文島ともう一つはどこか。`,
+        answer: `鬱陵島`,
+        dummies: [`竹島`, `対馬`, `江華島`],
+        explanation: `第2条(a)で日本は朝鮮の独立を承認し、済州島・巨文島・鬱陵島（うつりょうとう）を放棄しましたが、竹島は含まれていません。`
+      },
+      {
+        id: `t14`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問3`,
+        question: `竹島が現在所属している日本の都道府県はどこか。`,
+        answer: `島根県`,
+        dummies: [`鳥取県`, `山口県`, `長崎県`],
+        explanation: `竹島は1905年（明治38年）の閣議決定により島根県に編入されました。`
+      },
+      {
+        id: `t15`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問3`,
+        question: `竹島が現在所属している島根県の町名は何か。`,
+        answer: `隠岐の島町`,
+        dummies: [`西ノ島町`, `海士町`, `知夫村`],
+        explanation: `竹島は現在、島根県隠岐郡隠岐の島町に属しています。`
+      },
+      {
+        id: `t16`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問3`,
+        question: `韓国が1952年に一方的に「李承晩ライン」を設定し、竹島を自国側に組み込んだ月日はいつか。`,
+        answer: `1月18日`,
+        dummies: [`4月28日`, `8月15日`, `2月7日`],
+        explanation: `サンフランシスコ平和条約発効前の1952年1月18日、韓国の李承晩大統領が海洋主権宣言を行い李承晩ラインを設定しました。`
+      },
+      {
+        id: `t17`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問4`,
+        question: `サンフランシスコ平和条約発効後、奄美群島（奄美大島など）が日本に復帰した年はいつか。`,
+        answer: `1953年`,
+        dummies: [`1952年`, `1968年`, `1972年`],
+        explanation: `奄美群島は1953年12月25日に日本に復帰しました（サンフランシスコ平和条約発効時ではありません）。`
+      },
+      {
+        id: `t18`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問4`,
+        question: `小笠原返還協定が発効し、小笠原諸島・沖ノ鳥島・南鳥島が日本に復帰した年月日はいつか。`,
+        answer: `1968年6月26日`,
+        dummies: [`1953年12月25日`, `1972年5月15日`, `1952年4月28日`],
+        explanation: `1968年6月26日に小笠原返還協定が発効し、日本の最南端は与論島から沖ノ鳥島へ、最東端は南鳥島へ移りました。`
+      },
+      {
+        id: `t19`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問4`,
+        question: `1953年の奄美群島復帰から1968年の小笠原返還協定発効までの間、日本の最南端であった鹿児島県の島はどこか。`,
+        answer: `与論島`,
+        dummies: [`沖ノ鳥島`, `奄美大島`, `波照間島`],
+        explanation: `奄美復帰後〜小笠原返還までは鹿児島県最南端の与論島が日本最南端で、鹿児島県の南（北緯27度線）に事実上の国境がありました。`
+      },
+      {
+        id: `t20`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問4`,
+        question: `沖縄返還協定が発効し、与那国島が日本の最西端となった年月日はいつか。`,
+        answer: `1972年5月15日`,
+        dummies: [`1968年6月26日`, `1952年4月28日`, `1953年12月25日`],
+        explanation: `1972年5月15日の沖縄返還協定発効により沖縄が日本に復帰し、与那国島が日本最西端となりました。`
+      },
+      {
+        id: `t21`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問5`,
+        question: `国土地理院における「島」の定義で、周囲の長さは何m以上とされているか。`,
+        answer: `100m`,
+        dummies: [`50m`, `500m`, `1000m`],
+        explanation: `島とは「周囲100m以上の満潮時の海岸線で囲われた自然に形成された陸地」と定義されています。`
+      },
+      {
+        id: `t22`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問5`,
+        question: `島の定義「周囲100m以上の（　）で囲われた自然に形成された陸地」の空欄に当てはまる語句は何か。`,
+        answer: `満潮時の海岸線`,
+        dummies: [`干潮時の海岸線`, `大陸棚の境界`, `領海の基線`],
+        explanation: `満潮時にも水没せず海面上に現れていることが国際法上の「島」および国土地理院の計測基準の条件です。`
+      },
+      {
+        id: `t23`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問5`,
+        question: `島の定義「周囲100m以上の満潮時の海岸線で囲われた（　）に形成された陸地」において、人工島を除外する条件を表す語句は何か。`,
+        answer: `自然`,
+        dummies: [`人工`, `地質的`, `歴史的`],
+        explanation: `人工的に埋め立てられた陸地（人工島）は国際法・地理上の「島」とは認められません。`
+      },
+      {
+        id: `t24`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問5`,
+        question: `2023年のデジタル地図による再計測で公表された日本の島の総数（うち有人島417島）はいくつか。`,
+        answer: `14,125`,
+        dummies: [`6,852`, `4,470`, `1,660`],
+        explanation: `従来の約6,852島から、2023年の国土地理院による電子国土基本図の精密計測により14,125島に更新されました。`
+      },
+      {
+        id: `t25`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問6`,
+        question: `サンゴ礁の発達過程で、最初に島の周囲に直接密着して形成されるサンゴ礁（ａ）を何と呼ぶか。`,
+        answer: `裾礁`,
+        dummies: [`堡礁`, `環礁`, `卓礁`],
+        explanation: `島の周囲は水深が浅く太陽光が届くため、最初に島の岸に沿った「裾礁（きょしょう）」が形成されます。`
+      },
+      {
+        id: `t26`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問6`,
+        question: `海面上昇により島が沈水し、サンゴ礁と島の間に礁湖（ラグーン）が形成された段階のサンゴ礁（ｂ）を何と呼ぶか。`,
+        answer: `堡礁`,
+        dummies: [`裾礁`, `環礁`, `付加体`],
+        explanation: `裾礁が上へ成長しつつ島が小さくなると、島から離れた沖合に「堡礁（ほしょう）」が形成されます。`
+      },
+      {
+        id: `t27`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問6`,
+        question: `さらに海面上昇が進み島が完全に水没し、環状のサンゴ礁だけが残った段階（ｃ）を何と呼ぶか。`,
+        answer: `環礁`,
+        dummies: [`裾礁`, `堡礁`, `カルスト`],
+        explanation: `中央の島が完全に沈んだ後に輪のようにサンゴ礁だけが残ったものが「環礁（かんしょう）」です（沖ノ鳥島など）。`
+      },
+      {
+        id: `t28`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問7`,
+        question: `全長約2,000kmに及ぶ世界最大の堡礁として知られるオーストラリア北東岸のサンゴ礁は何か。`,
+        answer: `グレートバリアリーフ`,
+        dummies: [`マーシャル諸島`, `マリアナ海溝`, `サンアンドレアス`],
+        explanation: `オーストラリアのクイーンズランド州沖に広がるグレートバリアリーフ（大堡礁）は世界遺産にも登録されている堡礁の代表例です。`
+      },
+      {
+        id: `t29`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問9`,
+        question: `国土が環礁からなり、かつて太平洋戦争の激戦地となったペリリュー島があるミクロネシアの親日独立国はどこか。`,
+        answer: `パラオ`,
+        dummies: [`フィジー`, `ツバル`, `キリバス`],
+        explanation: `パラオ共和国には激戦地ペリリュー島があり、かつて日本の委任統治領（南洋群島）であったことから現在も親日国として知られます。`
+      },
+      {
+        id: `t30`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問10`,
+        question: `台湾（中華民国）と国交を持つ国のうち、世界で最も面積の小さいカソリックの国はどこか。`,
+        answer: `バチカン市国`,
+        dummies: [`モナコ公国`, `サンマリノ`, `マルタ`],
+        explanation: `バチカン市国はローマ教皇庁を擁する世界最小の主権国家であり、欧州で唯一台湾と外交関係を維持しています。`
+      },
+      {
+        id: `t31`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問10`,
+        question: `台湾（中華民国）と国交を持つ、南米の親日国はどこか。`,
+        answer: `パラグアイ`,
+        dummies: [`ウルグアイ`, `ペルー`, `ボリビア`],
+        explanation: `南米内陸国のパラグアイは日系人移住の歴史があり親日国で、台湾と正式な外交関係を維持しています。`
+      },
+      {
+        id: `t32`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問11`,
+        question: `イグアスの滝などの豊富な水資源に恵まれ、パラグアイの総発電量の99.6％を占める発電方法は何か。`,
+        answer: `水力発電`,
+        dummies: [`地熱発電`, `火力発電`, `風力発電`],
+        explanation: `パラグアイは水資源が豊富で、総発電電力量の99.6％を水力発電でまかなっています（残り0.4％が火力）。`
+      },
+      {
+        id: `t33`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問11`,
+        question: `パラグアイの総発電量の79.1％を供給している、ブラジルとの国境（パラナ川）に建設された巨大ダムは何か。`,
+        answer: `イタイプダム`,
+        dummies: [`ヤシレタダム`, `アスワンハイダム`, `三峡ダム`],
+        explanation: `イタイプダム（79.1％）とアルゼンチンとの共同のヤシレタダム（19.0％）により、パラグアイは世界有数の水力電力輸出国となっています。`
+      },
+      {
+        id: `t34`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問12`,
+        question: `北方四島のうち、面積が最も大きく、最北東に位置する島（日本の最北端）はどこか。`,
+        answer: `択捉島`,
+        dummies: [`国後島`, `色丹島`, `歯舞群島`],
+        explanation: `択捉島（えとろふとう）は北方領土の中で最も面積が大きく、日露通好条約では択捉島とウルップ島の間に国境が引かれました。`
+      },
+      {
+        id: `t35`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問12`,
+        question: `北方四島のうち、北海道の知床半島や野付半島のすぐ沖合に位置し、2番目に大きな島はどこか。`,
+        answer: `国後島`,
+        dummies: [`択捉島`, `色丹島`, `利尻島`],
+        explanation: `国後島（くなしりとう）は根室海峡を挟んで北海道の知床・野付半島から望むことができる島です。`
+      },
+      {
+        id: `t36`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問12`,
+        question: `北方四島のうち、国後島の南東沖に位置する単独の島（面積約250平方キロメートル）はどこか。`,
+        answer: `色丹島`,
+        dummies: [`国後島`, `択捉島`, `歯舞群島`],
+        explanation: `色丹島（しこたんとう）は歯舞群島の北東に隣接する単独の島です。`
+      },
+      {
+        id: `t37`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問12`,
+        question: `北方四島のうち、北海道根室半島の納沙布岬沖に点在する複数の小島からなる島群は何か。`,
+        answer: `歯舞群島`,
+        dummies: [`色丹島`, `国後島`, `奥尻島`],
+        explanation: `歯舞群島（はぼまいぐんとう）は水晶島・秋勇留島・勇留島・志発島・多楽島などの小島群からなります。`
+      },
+      {
+        id: `t38`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問14`,
+        question: `1854年12月23日（嘉永7年11月4日）、プチャーチンの下田到着翌日に発生し、下田に大津波をもたらした地震は何か。`,
+        answer: `安政東海地震`,
+        dummies: [`安政南海地震`, `明治三陸地震`, `関東大震災`],
+        explanation: `嘉永7年（1854年）11月4日に発生した安政東海地震により、プチャーチンが乗るディアナ号が大破しました。`
+      },
+      {
+        id: `t39`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問14`,
+        question: `安政東海地震のわずか32時間後の1854年12月24日（嘉永7年11月5日）に発生し、紀伊半島や四国に津波被害をもたらした地震は何か。`,
+        answer: `安政南海地震`,
+        dummies: [`安政東海地震`, `昭和南海地震`, `濃尾地震`],
+        explanation: `11月4日の安政東海地震に続き、翌11月5日に安政南海地震が連動して発生しました。`
+      },
+      {
+        id: `t40`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問15`,
+        question: `岩倉使節団が横浜を出発してアメリカ西海岸へ向かう際に利用した、1867年開設の路線（ａ）は何か。`,
+        answer: `太平洋横断航路`,
+        dummies: [`スエズ運河`, `大陸横断鉄道`, `シベリア鉄道`],
+        explanation: `パシフィック・メイル社の蒸気船による太平洋横断航路が1867年に開設され、サンフランシスコ＝横浜＝香港が結ばれました。`
+      },
+      {
+        id: `t41`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問15`,
+        question: `岩倉使節団がアメリカ西海岸から大西洋岸へ移動する際に利用した、1869年完成の路線（ｂ）は何か。`,
+        answer: `大陸横断鉄道`,
+        dummies: [`太平洋横断航路`, `パナマ運河`, `シベリア鉄道`],
+        explanation: `1869年にアメリカ最初の大陸横断鉄道が開通し、北米大陸の移動が大幅に短縮されました。`
+      },
+      {
+        id: `t42`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問15`,
+        question: `岩倉使節団がヨーロッパからインド洋へ抜ける際に経由した水路（ｃ）は何か。`,
+        answer: `スエズ運河`,
+        dummies: [`パナマ運河`, `キール運河`, `マラッカ海峡`],
+        explanation: `1869年に開通したスエズ運河により、喜望峰を回らずに地中海から紅海・インド洋へ直接航行できるようになりました。`
+      },
+      {
+        id: `t43`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問16`,
+        question: `小泉八雲の小説の主人公「五兵衛」のモデルとされ、和歌山県に記念館が設けられている人物は誰か。`,
+        answer: `濱口梧陵`,
+        dummies: [`伊能忠敬`, `二宮尊徳`, `佐久間象山`],
+        explanation: `安政南海地震の際、稲束に火を放って村人を高台へ避難させた濱口梧陵（儀兵衛）が五兵衛のモデルです。`
+      },
+      {
+        id: `t44`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問16`,
+        question: `濱口梧陵が安政南海地震の後に私財を投じて建設し、現在も地域の防災施設として機能している防波堤は何か。`,
+        answer: `広村堤防`,
+        dummies: [`防潮林`, `吉野川第十堰`, `明治用水`],
+        explanation: `和歌山県広川町に築かれた広村堤防は、後の昭和南海地震の際にも津波から集落を守りました。`
+      },
+      {
+        id: `t45`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問16`,
+        question: `小泉八雲の小説がアジア8カ国に子ども向け防災教材として翻訳された際のタイトルは、五兵衛の行動にちなみ何と呼ばれているか。`,
+        answer: `稲むらの火`,
+        dummies: [`津波の記憶`, `五兵衛の灯`, `広村の祈り`],
+        explanation: `「稲むらの火」はかつて日本の国定教科書にも採用され、現在は海外でも津波防災教育の教材として活用されています。`
+      },
+      {
+        id: `t46`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問17`,
+        question: `「リアス海岸」の「リアス」の由来となった、深い入り江が連続するスペイン北西部の地方名は何か。`,
+        answer: `ガリシア地方`,
+        dummies: [`アンダルシア地方`, `カタルーニャ地方`, `バスク地方`],
+        explanation: `スペイン語で入り江を意味する「リア」の複数形「リアス」が、スペイン北西部ガリシア地方の地形に由来して名付けられました。`
+      },
+      {
+        id: `t47`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問18`,
+        question: `ポーツマス条約を日本の全権代表として締結した小村寿太郎の出身地はどこか。`,
+        answer: `宮崎県日南市`,
+        dummies: [`鹿児島県鹿児島市`, `高知県高知市`, `山口県萩市`],
+        explanation: `小村寿太郎は現在の宮崎県日南市飫肥（おび）の出身で、日南市には小村記念館があります。`
+      },
+      {
+        id: `t48`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問19`,
+        question: `宮崎県日南市（飫肥）が特産地として知られ、近くの油津港の造船業などとも結びついた林業資源は何か。`,
+        answer: `飫肥杉`,
+        dummies: [`吉野杉`, `秋田杉`, `木曽檜`],
+        explanation: `温暖多雨な気候と急峻な地形で育つ飫肥杉（おびすぎ）は油分が多く水に強いため、木造船の造船材として重用されました。`
+      },
+      {
+        id: `t49`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問22`,
+        question: `1945年8月8日、ソ連が有効期限を残していた（　）を一方的に破棄・無視して日本に宣戦布告した。空欄に入る条約名は何か。`,
+        answer: `日ソ中立条約`,
+        dummies: [`日露通好条約`, `ポーツマス条約`, `サンフランシスコ平和条約`],
+        explanation: `1941年締結の日ソ中立条約は1946年4月まで有効でしたが、ソ連は1945年8月8日にこれを無視して参戦しました。`
+      },
+      {
+        id: `t50`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問22`,
+        question: `1945年8月28日にソ連軍が最初に侵攻を開始した北方四島の島はどこか。`,
+        answer: `択捉島`,
+        dummies: [`国後島`, `色丹島`, `歯舞群島`],
+        explanation: `日本のポツダム宣言受諾（8月14日・15日玉音放送）の後、8月28日にソ連軍が択捉島へ侵攻を開始しました。`
+      },
+      {
+        id: `t51`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問22`,
+        question: `1945年8月28日、ソ連軍が択捉島で上陸侵攻を開始した海岸はどこか。`,
+        answer: `留別海岸`,
+        dummies: [`紗那海岸`, `古釜布海岸`, `納沙布海岸`],
+        explanation: `8月28日早朝、ソ連軍は択捉島の留別（るべつ）海岸に上陸し、続いて国後島・色丹島・歯舞群島を占領しました。`
+      },
+      {
+        id: `t52`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問22`,
+        question: `1947年7月以降、7回にわたってソ連によって実施された北方四島からの日本住民に対する措置は何か。`,
+        answer: `強制送還`,
+        dummies: [`集団移住`, `住民投票`, `自由渡航`],
+        explanation: `北方四島に住んでいた約1万7千人の日本人は、1947年から48年にかけて本土へ強制送還されました。`
+      },
+      {
+        id: `t53`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問23`,
+        question: `八丈島出身の大工・玉置半右衛門が、かつてジョン万次郎が漂着したどの島でアホウドリの羽毛採取事業に乗り出したか。`,
+        answer: `鳥島`,
+        dummies: [`八丈島`, `青ヶ島`, `父島`],
+        explanation: `伊豆諸島の鳥島で玉置半右衛門がアホウドリの羽毛採取・輸出事業を成功させ、後に大東島開拓にも乗り出しました。`
+      },
+      {
+        id: `t54`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問24`,
+        question: `玉置半右衛門と同様の目的（羽毛採取や漁業）で古賀辰四郎が渡って開発した無人島群はどこか。`,
+        answer: `尖閣諸島`,
+        dummies: [`沖ノ鳥島`, `南大東島`, `竹島`],
+        explanation: `1895年の日本領編入後、古賀辰四郎が政府の許可を得て魚釣島などに「古賀村」を開き、鰹節工場や羽毛採取を行いました。`
+      },
+      {
+        id: `t55`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問25`,
+        question: `尖閣諸島が現在所属している日本の都道府県はどこか。`,
+        answer: `沖縄県`,
+        dummies: [`鹿児島県`, `東京都`, `長崎県`],
+        explanation: `尖閣諸島は沖縄県に所属しています。`
+      },
+      {
+        id: `t56`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問25`,
+        question: `尖閣諸島が現在所属している沖縄県の市はどこか。`,
+        answer: `石垣市`,
+        dummies: [`那覇市`, `宮古島市`, `与那国町`],
+        explanation: `尖閣諸島の行政区分は沖縄県石垣市字登野城尖閣です。`
+      },
+      {
+        id: `t57`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問28`,
+        question: `地震や火山活動が活発で、地盤の隆起などの地殻変動が激しい地域を何と呼ぶか。`,
+        answer: `変動帯`,
+        dummies: [`安定陸塊`, `古期造山帯`, `楯状地`],
+        explanation: `プレート境界に沿う地域は変動帯と呼ばれ、日本やアイスランド、ヒマラヤなどが該当します。`
+      },
+      {
+        id: `t58`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問28`,
+        question: `海底山脈（海嶺）から大量のマグマが噴き出し、海洋プレートとなって両側へ移動するプレート境界を何と呼ぶか。`,
+        answer: `広がる境界`,
+        dummies: [`せばまる境界`, `衝突境界`, `ずれる境界`],
+        explanation: `大西洋中央海嶺などが代表例で、新しい海洋プレートが生産される境界です。`
+      },
+      {
+        id: `t59`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問28`,
+        question: `海洋プレートが大陸プレートの下に沈みこむプレート境界を何と呼ぶか。`,
+        answer: `せばまる境界`,
+        dummies: [`広がる境界`, `ホットスポット`, `トランスフォーム断層`],
+        explanation: `日本海溝やチリ海溝など、プレートどうしが近づき沈み込みや衝突が起きる境界です。`
+      },
+      {
+        id: `t60`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問28`,
+        question: `せばまる境界のうち、密度の小さい大陸プレートどうしが近づいてぶつかり重なり合う場所を何と呼ぶか。`,
+        answer: `衝突境界`,
+        dummies: [`広がる境界`, `沈み込み帯`, `海嶺`],
+        explanation: `衝突境界（衝突帯）ではプレートがマントルへ沈み込めず、大褶曲山脈が形成されます。`
+      },
+      {
+        id: `t61`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問28`,
+        question: `古インド大陸と古チベット大陸（ユーラシアプレート）の衝突によって形成され、海の生物の化石が見つかる大山脈は何か。`,
+        answer: `ヒマラヤ山脈`,
+        dummies: [`アンデス山脈`, `ロッキー山脈`, `ウラル山脈`],
+        explanation: `約4000万年前の大陸衝突により、当時のテチス海の海底堆積物が隆起したため、高所からアンモナイトなど海の化石が見つかります。`
+      },
+      {
+        id: `t62`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問29`,
+        question: `大西洋の中央を南北に貫き、広がる境界が確認できる長大な海底山脈（図ア）は何か。`,
+        answer: `大西洋中央海嶺`,
+        dummies: [`日本海溝`, `マリアナ海溝`, `東太平洋海嶺`],
+        explanation: `色の薄い（水深が浅い）帯状の山脈と、それを横切るトランスフォーム断層が確認できるのが大西洋中央海嶺です。`
+      },
+      {
+        id: `t63`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問29`,
+        question: `海嶺軸が一直線に伸びず、ところどころで途切れて横ずれが生じている断層を何と呼ぶか。`,
+        answer: `トランスフォーム断層`,
+        dummies: [`正断層`, `逆断層`, `ギャオ`],
+        explanation: `球面上でプレートが運動するために海嶺軸にずれが生じ、そのすれ違い部分にトランスフォーム断層が形成されます。`
+      },
+      {
+        id: `t64`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問29`,
+        question: `アメリカのカリフォルニア州にあり、北米プレートと太平洋プレートがすれ違う陸上のトランスフォーム断層の実例は何か。`,
+        answer: `サンアンドレアス断層`,
+        dummies: [`糸魚川静岡構造線`, `中央構造線`, `グレートリフトバレー`],
+        explanation: `サンアンドレアス断層は陸上にある大規模なトランスフォーム断層で、大地震をたびたび引き起こしています。`
+      },
+      {
+        id: `t65`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問29`,
+        question: `ハワイ島（図ウ）のように、プレートの境界とは別の位置で地下深部からマグマが固定的に供給され火山活動が起こる場所を何と呼ぶか。`,
+        answer: `ホットスポット`,
+        dummies: [`中央海嶺`, `付加体`, `衝突帯`],
+        explanation: `ホットスポットの位置は固定されており、その上を太平洋プレートが北西へ移動するため、ハワイからミッドウェー島へ古い火山島が並びます。`
+      },
+      {
+        id: `t66`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問30`,
+        question: `海山の頂部に生育し、石灰藻やコケ虫とともに長い時間をかけて生物礁を形成する生物は何か。`,
+        answer: `サンゴ`,
+        dummies: [`放散虫`, `ケイソウ`, `有孔虫`],
+        explanation: `温暖で透明度の高い浅瀬で、サンゴや石灰藻・コケ虫が炭酸カルシウムの骨格を蓄積し生物礁を形成します。`
+      },
+      {
+        id: `t67`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問30`,
+        question: `サンゴや石灰藻などの生物礁が長い時間をかけて変化し、海山の周囲を広く覆うようになる岩石は何か。`,
+        answer: `石灰岩`,
+        dummies: [`花崗岩`, `玄武岩`, `安山岩`],
+        explanation: `炭酸カルシウム（CaCO3）を主成分とする生物の遺骸が固結して石灰岩（通称：石灰石）になります。`
+      },
+      {
+        id: `t68`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問31`,
+        question: `海洋プレートが沈み込む際、プレート上の石灰石や砂・泥が大陸プレート側にはぎ取られて付け加わった地層を地学では何と呼ぶか。`,
+        answer: `付加体`,
+        dummies: [`カルスト地形`, `沖積平野`, `扇状地`],
+        explanation: `日本列島の骨格の多くは、海洋プレートから付加された「付加体」が隆起してできており、そこから日本の石灰石資源が得られます。`
+      },
+      {
+        id: `t69`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問32`,
+        question: `国内需要のほぼ100％を自給できる石灰石の日本一の産地として知られる大分県の市はどこか。`,
+        answer: `津久見市`,
+        dummies: [`秋吉台`, `平尾台`, `武甲山`],
+        explanation: `大分県津久見市は日本一の石灰石産地であり、他にも高知県仁淀川・福岡県平尾台・山口県秋吉台・埼玉県武甲山が主要産地です。`
+      },
+      {
+        id: `t70`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問32`,
+        question: `大分県津久見市で採掘された石灰石を用いて盛んに行われている、日本の石灰石用途の約47％を占める工業は何か。`,
+        answer: `セメント工業`,
+        dummies: [`アルミニウム精錬`, `石油化学工業`, `造船業`],
+        explanation: `津久見市は港に面した地理条件も活かし、採掘した石灰石を原料とするセメント工業が立地しています。`
+      },
+      {
+        id: `t71`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問33`,
+        question: `石灰岩地域で、二酸化炭素を含んだ雨水や地下水による溶食作用で発達する特徴的な地形を何と呼ぶか。`,
+        answer: `カルスト地形`,
+        dummies: [`リアス海岸`, `フィヨルド`, `サンゴ礁`],
+        explanation: `スロベニアのカルスト（クラス）地方に由来し、日本では山口県秋吉台や福岡県平尾台が有名です。`
+      },
+      {
+        id: `t72`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問33`,
+        question: `カルスト地形の地表に溶食によって形成される、底部に吸い込み穴を持つすり鉢状の凹地を何と呼ぶか。`,
+        answer: `ドリーネ`,
+        dummies: [`ウバーレ`, `ポリエ`, `ギャオ`],
+        explanation: `ドリーネが拡大して隣接するドリーネと複数結合したさらに大きな凹地は「ウバーレ」と呼ばれます。`
+      },
+      {
+        id: `t72b`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問33`,
+        question: `ドリーネの拡大により隣接する複数のドリーネが結合して形成された規模の大きな凹地を何と呼ぶか。`,
+        answer: `ウバーレ`,
+        dummies: [`ドリーネ`, `鍾乳洞`, `カルデラ`],
+        explanation: `カルスト地形の地表では、小型のすり鉢状凹地「ドリーネ」が複数合体して大型凹地の「ウバーレ」へと発達します。`
+      },
+      {
+        id: `t73`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問33`,
+        question: `カルスト地形の地下で、石灰岩が溶食されて形成される空洞を何と呼ぶか。`,
+        answer: `鍾乳洞`,
+        dummies: [`溶岩洞窟`, `海食洞`, `地溝`],
+        explanation: `秋芳洞（山口県）や龍泉洞（岩手県）などが代表的な鍾乳洞です。`
+      },
+      {
+        id: `t74`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問33`,
+        question: `石灰岩が高温変質して美しく結晶化した「大理石」の、岩石学上の正式名称は何か。`,
+        answer: `結晶質石灰岩`,
+        dummies: [`片麻岩`, `珪岩`, `泥岩`],
+        explanation: `国会議事堂内の大理石にも使われた岐阜県の金生山（きんしょうざん）などで採掘されます。`
+      },
+      {
+        id: `t74b`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問33`,
+        question: `岐阜県大垣市にあり、国会議事堂をはじめ日本の近代建築に用いられた石灰石・大理石の産地として知られる山はどこか。`,
+        answer: `金生山`,
+        dummies: [`武甲山`, `秋吉台`, `平尾台`],
+        explanation: `名古屋駅を出て新幹線で大阪方面へ向かう際、9分後に車窓右側に見える金生山（きんしょうざん・かなぶやま）は日本の近代建築用大理石の名産地です。`
+      },
+      {
+        id: `t75`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問34`,
+        question: `地球上で1カ所だけ中央海嶺（広がる境界）が陸上に現れている島国はどこか。`,
+        answer: `アイスランド`,
+        dummies: [`グリーンランド`, `ニュージーランド`, `マダガスカル`],
+        explanation: `大量のマグマが噴出して島となったアイスランドでは、大西洋中央海嶺が陸上に上がっています。`
+      },
+      {
+        id: `t76`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問35`,
+        question: `アイスランドで広がるプレートにより地殻が引き裂かれて形成された細長い裂け目（地溝）を現地語で何と呼ぶか。`,
+        answer: `ギャオ`,
+        dummies: [`フィヨルド`, `ホルスト`, `カレン`],
+        explanation: `首都レイキャビック北東のシングヴェトリル国立公園にあるギャオは歩いて渡れる場所もあります。`
+      },
+      {
+        id: `t77`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問36`,
+        question: `アイスランドの発電方法のうち、水力発電（約70％）に次いで2番目に大きな割合を占める発電方法は何か。`,
+        answer: `地熱発電`,
+        dummies: [`火力発電`, `原子力発電`, `風力発電`],
+        explanation: `火山国アイスランドでは豊富な地下の熱エネルギーを活かした地熱発電が約30％を占め、水力と合わせてほぼ100％を再生可能エネルギーでまかなっています。`
+      },
+      {
+        id: `t78`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問37`,
+        question: `インドの連邦公用語は何語か。`,
+        answer: `ヒンディー語`,
+        dummies: [`ウルドゥー語`, `ベンガル語`, `タミル語`],
+        explanation: `インドでは連邦公用語はヒンディー語と定められており、準公用語として英語が広く使われています。`
+      },
+      {
+        id: `t79`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問37`,
+        question: `ヒンディー語でのインドの正式国名は何と呼ばれるか。`,
+        answer: `バーラト`,
+        dummies: [`ヒンドゥスタン`, `マウリヤ`, `インディア`],
+        explanation: `インド憲法では英語名「India」と並び、ヒンディー語名「バーラト（Bharat）」が正式国名とされています。`
+      },
+      {
+        id: `t80`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問38`,
+        question: `インドの全紙幣や国旗の中央に描かれている輪のシンボルを何と呼ぶか。`,
+        answer: `法輪`,
+        dummies: [`糸車`, `蓮華`, `太陽輪`],
+        explanation: `法輪（ダルマ・チャクラ／アショーカ・チャクラ）は真理と前進の象徴です。`
+      },
+      {
+        id: `t81`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問38`,
+        question: `インドの紙幣に描かれる法輪（アショーカ・チャクラ）の徴を刻んだ石柱をインド各地に建てた古代の王は誰か。`,
+        answer: `アショーカ王`,
+        dummies: [`チャンドラグプタ`, `アクバル`, `カニシカ王`],
+        explanation: `マウリヤ朝のアショーカ王が仏教の法（ダルマ）を広めるために各地に石柱を建てました。`
+      },
+      {
+        id: `t82`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問39`,
+        question: `インド国旗の3色の横縞のうち、上のオレンジ色（サフラン色）が表している意味は何か。`,
+        answer: `勇気と犠牲`,
+        dummies: [`平和と真理`, `信仰と繁栄`, `自由と平等`],
+        explanation: `インド国旗の上のサフラン色は「勇気と犠牲」、真ん中の白は「平和と真理」、下の緑は「信仰と繁栄」を表します。`
+      },
+      {
+        id: `t82b`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問39`,
+        question: `インド国旗の3色の横縞のうち、真ん中の白色が表している意味は何か。`,
+        answer: `平和と真理`,
+        dummies: [`勇気と犠牲`, `信仰と繁栄`, `独立と団結`],
+        explanation: `白色は「平和と真理」を象徴し、その中央に古代マウリヤ朝のアショーカ王柱に由来する紺色の法輪が描かれています。`
+      },
+      {
+        id: `t82c`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問39`,
+        question: `インド国旗の3色の横縞のうち、下の緑色が表している意味は何か。`,
+        answer: `信仰と繁栄`,
+        dummies: [`勇気と犠牲`, `平和と真理`, `知恵と調和`],
+        explanation: `緑色は大地と「信仰と繁栄（成長）」を表しています。`
+      },
+      {
+        id: `t83`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問40`,
+        question: `日本の終戦からちょうど2年後、インドとパキスタンが分離独立を果たした年月日はいつか。`,
+        answer: `1947年8月15日`,
+        dummies: [`1945年8月15日`, `1950年1月26日`, `1971年3月26日`],
+        explanation: `1947年8月15日に、ヒンドゥー教徒主体のインド連邦とイスラム教徒多数のパキスタンが分離独立しました（パキスタン独立記念日は前日8月14日）。`
+      },
+      {
+        id: `t83b`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問40`,
+        question: `1947年の分離独立の際、インド連邦はどの宗教を主体として独立したか。`,
+        answer: `ヒンドゥー教`,
+        dummies: [`イスラム教`, `シク教`, `仏教`],
+        explanation: `ガンディーは統一インドの独立を主張しましたが、宗教対立によりヒンドゥー教を主体とするインド連邦とイスラム教徒が多数を占めるパキスタンに分かれました。`
+      },
+      {
+        id: `t83c`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問40`,
+        question: `1947年の分離独立の際、イスラム教徒が多数を占める地域としてインド連邦から分離独立した国はどこか。`,
+        answer: `パキスタン`,
+        dummies: [`バングラデシュ`, `スリランカ`, `アフガニスタン`],
+        explanation: `当時のパキスタンには西パキスタンに加えて、後に1971年に分離独立する東パキスタン（現在のバングラデシュ）も含まれていました。`
+      },
+      {
+        id: `t84`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問40`,
+        question: `1971年にパキスタン（旧東パキスタン）からさらに分離独立して誕生した国はどこか。`,
+        answer: `バングラデシュ`,
+        dummies: [`スリランカ`, `ネパール`, `ブータン`],
+        explanation: `西パキスタンとの政治・経済・言語の対立から独立戦争を経て、1971年にバングラデシュが独立しました。`
+      },
+      {
+        id: `t85`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問41`,
+        question: `「かつてムスリム帝国が栄え、世界有数のムスリム人口を擁するが、宗教人口割合の第1位はイスラームではない」に該当する国（サ）はどこか。`,
+        answer: `インド`,
+        dummies: [`ミャンマー`, `タンザニア`, `インドネシア`],
+        explanation: `ムガル帝国が栄え現在も約2億人のムスリムがいますが、総人口の約8割はヒンドゥー教徒です。`
+      },
+      {
+        id: `t86`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問41`,
+        question: `「植民地時代以前は仏教とムスリムが共存していたが、近年紛争や人権問題が起こり難民が発生している」に該当する国（シ）はどこか。`,
+        answer: `ミャンマー`,
+        dummies: [`インド`, `タンザニア`, `タイ`],
+        explanation: `上座部仏教が主体のミャンマー西部ラカイン州などで、イスラム教徒の少数派ロヒンギャをめぐる人権問題・難民問題が起きています。`
+      },
+      {
+        id: `t87`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問41`,
+        question: `「ムスリム商人の言語と地域の言語が混ざった共通語（スワヒリ語）が生まれ、後にキリスト教が浸透した」に該当する国（ス）はどこか。`,
+        answer: `タンザニア`,
+        dummies: [`インド`, `ミャンマー`, `ナイジェリア`],
+        explanation: `東アフリカのタンザニアではアラビア語とバントゥー系言語が混ざったスワヒリ語が使われ、イスラム教とキリスト教が混在しています。`
+      },
+      {
+        id: `t88`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問42`,
+        question: `1970年代に、温暖で労働力が安く広い工業用地が得やすいアメリカ合衆国北緯37度以南に形成された新しい工業地帯を何と呼ぶか。`,
+        answer: `サンベルト`,
+        dummies: [`スノーベルト`, `ラストベルト`, `シリコンバレー`],
+        explanation: `航空宇宙産業、石油化学、電子・IT産業などが北東部のスノーベルトから南部のサンベルトへ移動し、人口も急増しました。`
+      },
+      {
+        id: `t89`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問42`,
+        question: `アメリカ北西部シアトル近郊を拠点とし、航空機産業やIT産業で知られる世界的企業の代表例（航空機製造メーカー）は何か。`,
+        answer: `ボーイング`,
+        dummies: [`ゼネラルモーターズ`, `フォード`, `ロッキード`],
+        explanation: `シアトルにはボーイングのほか、アマゾン、マイクロソフト（隣接するレドモンド）、スターバックスなどの世界的企業が立地します。`
+      },
+      {
+        id: `t90`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問42`,
+        question: `アメリカ西部の盆地にある都市ソルトレイクシティは、何という宗教の総本山（宗教都市）として知られるか。`,
+        answer: `モルモン教`,
+        dummies: [`カトリック`, `イスラム教`, `ピューリタン`],
+        explanation: `ソルトレイクシティは19世紀に末日聖徒イエス・キリスト教会（モルモン教）の信徒が開拓した宗教都市で、灌漑技術により発展しました。`
+      },
+      {
+        id: `t91`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問43`,
+        question: `三陸沖（潮目）で会合し、豊かな漁場をつくる暖流（ア）は何か。`,
+        answer: `黒潮`,
+        dummies: [`親潮`, `対馬海流`, `リマン海流`],
+        explanation: `日本南岸を北上する暖流の黒潮（日本海流）と、千島列島沿いを南下する寒流の親潮が三陸沖でぶつかります。`
+      },
+      {
+        id: `t92`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問43`,
+        question: `三陸沖で黒潮と会合し、植物プランクトンに必要な栄養塩類を多く含む寒流（イ）は何か。`,
+        answer: `親潮`,
+        dummies: [`黒潮`, `対馬海流`, `メキシコ湾流`],
+        explanation: `親潮（千島海流）と黒潮の潮目では湧昇流などにより栄養分が供給され、世界有数の好漁場となります。`
+      },
+      {
+        id: `t93`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問43`,
+        question: `水深200m以浅の平坦で緩傾斜な浅海底を指す海底地形（ウ）を何と呼ぶか。`,
+        answer: `大陸棚`,
+        dummies: [`海溝`, `海嶺`, `大陸斜面`],
+        explanation: `大陸棚には陸から栄養物質が供給され太陽光も届くため、植物プランクトンが繁殖し世界の水産資源の多くが集中しています。`
+      },
+      {
+        id: `t94`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問43`,
+        question: `「海洋法に関する国際連合条約」で沿岸から200海里（約370km）までと定められ、水産・鉱物資源の権利が認められる海域（エ）は何か。`,
+        answer: `排他的経済水域`,
+        dummies: [`領海`, `接続水域`, `公海`],
+        explanation: `日本の国土面積約38万平方キロメートルに対し、領海と排他的経済水域（EEZ）を合わせた水域面積は約447万平方キロメートルで世界第6位です。`
+      }
+    ];
+
+    /* =========================================================================
+       DATA 2: 記述問題（全18問：長文解答例そのまま・穴埋め・4択の3パターン）
+       ========================================================================= */
+    const ESSAYS_DATA = [
+      {
+        id: `e01`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問3`,
+        question: `竹島をめぐる問題が国際司法裁判所（ICJ）で解決できない理由は、国内裁判との構造上の違いにある。それはどういうことか。`,
+        fullAnswer: `国内裁判では原告が訴えを起こせば被告の同意がなくても裁判が始まる強制管轄権があるが、国際司法裁判所（ICJ）では紛争当事国双方の同意（合意）がなければ裁判を開始できないため、日本が提訴を提案しても韓国が応じない限り解決できないから。`,
+        clozeTokens: [
+          `国内裁判では原告が訴えを起こせば被告の同意がなくても裁判が始まる`,
+          { key: `強制管轄権` },
+          `があるが、国際司法裁判所（ICJ）では`,
+          { key: `紛争当事国双方の同意（合意）` },
+          `がなければ裁判を開始できないため、日本が提訴を提案しても韓国が応じない限り解決できないから。`
+        ],
+        quiz: {
+          prompt: `竹島問題が国際司法裁判所（ICJ）で解決できない構造上の理由として最も適切なものはどれか。`,
+          correct: `ICJには紛争当事国双方の合意がない限り裁判を開始できないという制約があり、韓国が日本の提訴提案に応じていないため。`,
+          dummies: [
+            `ICJの判決には法的拘束力がなく、勝訴しても当事国に守る義務が一切生じないため。`,
+            `島根県などの地方自治体が直接提訴する権限しか認められておらず、日本政府が関与できないため。`,
+            `サンフランシスコ平和条約の条文によって、領土紛争に関する国際裁判の利用が禁止されているため。`
+          ],
+          explanation: `国内裁判は被告が拒否しても開廷できますが、ICJは主権国家どうしの機関であるため双方の合意（付託合意または選択条項の受諾）が必要です。`
+        }
+      },
+      {
+        id: `e02`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問8`,
+        question: `沖ノ鳥島は環礁の地形で、水没が激しい。もしこの島が水没すると日本にとってはどんな不利益があるか。（教科書30頁）`,
+        fullAnswer: `沖ノ鳥島が満潮時に水没して「島」ではなく「岩」や「低潮高地」とみなされると、周囲200海里の排他的経済水域（EEZ）や大陸棚の設定根拠を失い、日本の国土面積（約38万平方キロメートル）を上回る約40万平方キロメートルもの広大な海域における水産資源や海底鉱物資源などの管轄権を失うという大きな不利益がある。`,
+        clozeTokens: [
+          `沖ノ鳥島が`,
+          { key: `満潮時に水没` },
+          `して「島」ではなく「岩」や「低潮高地」とみなされると、周囲200海里の`,
+          { key: `排他的経済水域（EEZ）` },
+          `や大陸棚の設定根拠を失い、日本の国土面積（約38万平方キロメートル）を上回る`,
+          { key: `約40万平方キロメートル` },
+          `もの広大な海域における水産資源や海底鉱物資源などの管轄権を失うという大きな不利益がある。`
+        ],
+        quiz: {
+          prompt: `沖ノ鳥島が水没した場合に日本が被る最大の不利益は何か。`,
+          correct: `周囲200海里の排他的経済水域（EEZ）約40万平方キロメートルの設定根拠と海洋資源の管轄権を失うこと。`,
+          dummies: [
+            `南鳥島との航空路がすべて閉鎖され、太平洋横断航路の通航が国際法で禁止されること。`,
+            `小笠原返還協定が無効となり、小笠原諸島全体の施政権をアメリカに返還しなければならなくなること。`,
+            `約1万人におよぶ沖ノ鳥島の常住住民が本土への強制移住を余儀なくされること。`
+          ],
+          explanation: `日本の国土面積約38万km²を上回る約40万km²のEEZを維持するため、国による護岸工事やサンゴの増殖が行われています。`
+        }
+      },
+      {
+        id: `e03`,
+        cat: `日本の領土・離島`,
+        sourceNo: `問9`,
+        question: `パラオ（ペリリュー島）と日本は、かつてどういう関わりがあったか。`,
+        fullAnswer: `第一次世界大戦後に日本の委任統治領（南洋群島）となり、多くの日本人が移住してリン鉱石の採掘や製糖業などが行われたため現在も日本語由来の言葉が残るほど親日的である一方、太平洋戦争末期には激しい地上戦（ペリリューの戦い）の舞台となり多くの犠牲者を出した。`,
+        clozeTokens: [
+          `第一次世界大戦後に日本の`,
+          { key: `委任統治領（南洋群島）` },
+          `となり、多くの日本人が移住して`,
+          { key: `リン鉱石の採掘` },
+          `や製糖業などが行われたため現在も日本語由来の言葉が残るほど親日的である一方、太平洋戦争末期には激しい地上戦（`,
+          { key: `ペリリューの戦い` },
+          `）の舞台となり多くの犠牲者を出した。`
+        ],
+        quiz: {
+          prompt: `パラオと日本の歴史的関わりとして正しい記述はどれか。`,
+          correct: `第一次世界大戦後に日本の委任統治領となり産業開発や日本語教育が行われた一方、太平洋戦争ではペリリュー島が激戦地となった。`,
+          dummies: [
+            `江戸時代の鎖国中から薩摩藩の密貿易拠点として栄え、日清戦争後の下関条約で日本に割譲された。`,
+            `日露戦争のポーツマス条約によりロシアから割譲され、戦後にサンフランシスコ平和条約で返還された。`,
+            `玉置半右衛門がアホウドリの羽毛採取のために開拓し、現在も東京都小笠原村の一部として管理されている。`
+          ],
+          explanation: `パラオは1920年から日本の委任統治領（南洋庁設置）となり、戦後はアメリカ信託統治を経て1994年に独立しました。`
+        }
+      },
+      {
+        id: `e04`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問13`,
+        question: `北方領土の日が2月7日とされているのはどうしてか。`,
+        fullAnswer: `1855年2月7日（安政元年12月21日）に日本とロシアの間で日露通好条約（下田条約）が調印され、択捉島とウルップ島の間に国境が引かれて、北方四島が日本の固有の領土として国際法上初めて確認された日であるため。`,
+        clozeTokens: [
+          `1855年2月7日に日本とロシアの間で`,
+          { key: `日露通好条約（下田条約）` },
+          `が調印され、`,
+          { key: `択捉島とウルップ島` },
+          `の間に国境が引かれて、北方四島が日本の固有の領土として国際法上初めて確認された日であるため。`
+        ],
+        quiz: {
+          prompt: `2月7日が「北方領土の日」に定められている理由は何か。`,
+          correct: `1855年2月7日に日露通好条約が調印され、択捉島とウルップ島の間に国境が画定し北方四島が日本領と確認された日だから。`,
+          dummies: [
+            `1905年2月7日にポーツマス条約が発効し、南樺太と千島列島が日本領に編入された日だから。`,
+            `1945年2月7日にヤルタ会談が開かれ、北方四島を日本に返還する秘密協定が結ばれた日だから。`,
+            `1956年2月7日に日ソ共同宣言が調印され、歯舞群島と色丹島の引き渡しが合意された日だから。`
+          ],
+          explanation: `1981年に日本政府が2月7日を「北方領土の日」と制定しました。国境線（択捉島とウルップ島の間）の知識も頻出です。`
+        }
+      },
+      {
+        id: `e05`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問15`,
+        question: `1867年開設の太平洋横断航路について、アメリカからアジアに来る場合、日本の位置が極めて大きな意味をもつようになった。開国を迫った理由の一つもここにあったと言える。日本はどういう意味をもつようになったか。`,
+        fullAnswer: `蒸気船による太平洋横断航路でアメリカ西海岸から中国（上海・香港）などのアジアへ向かう際、航続距離や燃料の制約から途中の日本が石炭や水・食料を補給する重要な中継地（寄港地・給炭地）としての意味をもつようになった。`,
+        clozeTokens: [
+          `蒸気船による太平洋横断航路でアメリカ西海岸から中国（上海・香港）などのアジアへ向かう際、航続距離や燃料の制約から途中の日本が`,
+          { key: `石炭や水・食料を補給する` },
+          `重要な`,
+          { key: `中継地（寄港地・給炭地）` },
+          `としての意味をもつようになった。`
+        ],
+        quiz: {
+          prompt: `蒸気船時代の太平洋横断航路において、日本の地理的位置が持つようになった重要な意味は何か。`,
+          correct: `アメリカ西海岸から中国などのアジアへ向かう蒸気船が、石炭や水・食料を補給するための寄港地・中継地としての意味。`,
+          dummies: [
+            `スエズ運河の代替ルートとして、ヨーロッパとインドを結ぶ最短の陸上鉄道中継地としての意味。`,
+            `アホウドリの羽毛を世界中に輸出するための最大の加工工場および関税免除港としての意味。`,
+            `アメリカ大陸横断鉄道と直接海底トンネルで結ばれる終着駅としての意味。`
+          ],
+          explanation: `ペリー来航の背景には捕鯨船の保護とともに、上海・香港へ向かう蒸気船への石炭・水・食料補給地の確保がありました。`
+        }
+      },
+      {
+        id: `e06`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問17`,
+        question: `1896年の明治三陸地震などで岩手県の綾里湾が38mもの遡上高を記録した。ここはどういう地形で、どうして津波の波高が高くなりやすいのか。`,
+        fullAnswer: `ここは山地が海に迫り深い入り江が連続するリアス海岸であり、湾口が広く湾奥に向かって幅が狭く水深が浅くなるＶ字型の地形をしているため、外洋から押し寄せた津波のエネルギーが湾奥に集中して波高が急激に高くなりやすい。`,
+        clozeTokens: [
+          `ここは山地が海に迫り深い入り江が連続する`,
+          { key: `リアス海岸` },
+          `であり、湾口が広く湾奥に向かって`,
+          { key: `幅が狭く水深が浅くなる` },
+          `Ｖ字型の地形をしているため、外洋から押し寄せた津波の`,
+          { key: `エネルギーが湾奥に集中` },
+          `して波高が急激に高くなりやすい。`
+        ],
+        quiz: {
+          prompt: `三陸海岸の綾里湾などで津波の遡上高が極めて高くなりやすい地形的理由はどれか。`,
+          correct: `リアス海岸の湾口が広く湾奥ほど幅が狭く浅くなる形状のため、津波のエネルギーが湾奥に集中して増幅されるから。`,
+          dummies: [
+            `遠浅の砂浜海岸が数km続いており、潮の干満差が小さいため津波が押し戻されないから。`,
+            `沖合に発達したサンゴ礁（堡礁）が津波をせき止めて、礁湖内の水位を上昇させるから。`,
+            `湾の入り口が完全に氷河で塞がれており、津波が湾の内部で反響し続けるから。`
+          ],
+          explanation: `リアス海岸は平常時は波が穏やかでカキやホタテなどの養殖業に適していますが、津波時にはV字型の湾奥で波高が急増する弱点があります。`
+        }
+      },
+      {
+        id: `e07`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問19`,
+        question: `小村寿太郎の出身地である日南市が飫肥杉の産地であることが、近くの港町のどういう産業と結びついたか。`,
+        fullAnswer: `温暖多雨で急峻な地形を活かして育てられた飫肥杉の木材を原料とし、油津港などの近くの港町では木造船を建造する造船業や製材業、木材の積み出し・海運業と結びついて発達した。`,
+        clozeTokens: [
+          `温暖多雨で急峻な地形を活かして育てられた`,
+          { key: `飫肥杉` },
+          `の木材を原料とし、油津港などの近くの港町では木造船を建造する`,
+          { key: `造船業` },
+          `や製材業、木材の積み出し・`,
+          { key: `海運業` },
+          `と結びついて発達した。`
+        ],
+        quiz: {
+          prompt: `日南市の飫肥杉生産が、近くの港町（油津港など）のどの産業と結びついたか。`,
+          correct: `木材を船材として利用する木造船の造船業や製材業、木材の積み出しを担う海運業。`,
+          dummies: [
+            `杉の樹皮からプラスチックを合成する石油化学コンビナート産業。`,
+            `石灰石を大量に採掘して海外へ輸出するセメント工業。`,
+            `氷河の溶け水を利用したアルミニウム精錬および水力発電産業。`
+          ],
+          explanation: `飫肥杉は樹脂分が多く腐りにくいため「弁甲材」と呼ばれ、木造船の建造材料として瀬戸内海や関西方面へも出荷されました。`
+        }
+      },
+      {
+        id: `e08`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問20`,
+        question: `ポーツマス条約締結の結果、日本とロシアの領土と国境はどのように変わったか。（教科書31頁、地図帳109頁）`,
+        fullAnswer: `ロシアから北緯50度以南の南樺太（サハリン南部）が日本に割譲され、日露の国境は樺太の北緯50度線（およびカムチャツカ半島南端と占守島の間）となった。`,
+        clozeTokens: [
+          `ロシアから`,
+          { key: `北緯50度以南の南樺太` },
+          `（サハリン南部）が日本に割譲され、日露の国境は樺太の`,
+          { key: `北緯50度線` },
+          `（およびカムチャツカ半島南端と占守島の間）となった。`
+        ],
+        quiz: {
+          prompt: `1905年のポーツマス条約による日露の領土・国境の変化として正しいものはどれか。`,
+          correct: `北緯50度以南の樺太（南樺太）が日本に割譲され、樺太の北緯50度線が日露の国境となった。`,
+          dummies: [
+            `千島列島全域がロシアに割譲され、宗谷海峡が日露の新たな国境線となった。`,
+            `樺太全島が日本の領土となり、間宮海峡が日露の国境となった。`,
+            `択捉島と国後島がロシアに返還され、根室海峡が国境となった。`
+          ],
+          explanation: `1875年の樺太・千島交換条約でロシア領だった樺太のうち、南半分（北緯50度以南）が日露戦争後のポーツマス条約で日本領となりました。`
+        }
+      },
+      {
+        id: `e09`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問21`,
+        question: `現在日本の地図では北緯50度以南の樺太と千島列島は、どのように表記されているか。`,
+        fullAnswer: `日本は1951年のサンフランシスコ平和条約で南樺太と千島列島を放棄したものの帰属先が国際法上確定していないという立場をとっているため、日本の地図では日本の領土の色でもロシアの領土の色でもない白地（未定地域・所属未定）として表記されている。`,
+        clozeTokens: [
+          `日本は1951年のサンフランシスコ平和条約で南樺太と千島列島を`,
+          { key: `放棄` },
+          `したものの`,
+          { key: `帰属先が国際法上確定していない` },
+          `という立場をとっているため、日本の地図では日本の領土の色でもロシアの領土の色でもない`,
+          { key: `白地（未定地域・所属未定）` },
+          `として表記されている。`
+        ],
+        quiz: {
+          prompt: `現在の日本の地図で、南樺太と千島列島（北方四島を除く）が白地（所属未定）で表記されている理由は何か。`,
+          correct: `日本はサンフランシスコ平和条約で放棄したが、条約上に帰属先の明記がなく国際法上の最終帰属が未確定であるため。`,
+          dummies: [
+            `日本政府が現在も南樺太と千島列島を日本の固有の領土として実効支配しているため。`,
+            `国連の信託統治領として現在もアメリカと日本の共同管理下に置かれているため。`,
+            `日露平和条約の締結により、ロシア連邦の領土として正式に承認されたため。`
+          ],
+          explanation: `ソ連はサンフランシスコ平和条約に署名しなかったため、日本が放棄した南樺太・千島列島をどの国に引き渡すかが条約上確定していません（北方四島は千島列島に含まれない日本固有の領土です）。`
+        }
+      },
+      {
+        id: `e10`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問23`,
+        question: `玉置半右衛門が鳥島で乗り出した事業の目的と内容を述べよ。`,
+        fullAnswer: `当時欧米で婦人用帽子の飾りや羽毛布団の材料として需要が高まっていた羽毛を採取して輸出・販売することを目的として、鳥島に生息する大量のアホウドリを捕獲し、その羽毛を採取・加工する事業に乗り出した。`,
+        clozeTokens: [
+          `当時欧米で婦人用帽子の飾りや羽毛布団の材料として需要が高まっていた`,
+          { key: `羽毛を採取して輸出・販売` },
+          `することを目的として、鳥島に生息する大量の`,
+          { key: `アホウドリ` },
+          `を捕獲し、その羽毛を採取・加工する事業に乗り出した。`
+        ],
+        quiz: {
+          prompt: `玉置半右衛門が鳥島で展開した事業の目的と内容として最も適切なものはどれか。`,
+          correct: `欧米などで需要が高かった羽毛を輸出・販売するため、鳥島に生息するアホウドリを捕獲して羽毛を採取する事業。`,
+          dummies: [
+            `軍事基地を建設するため、鳥島の海岸を埋め立てて大型軍艦用の港湾を整備する事業。`,
+            `沖縄県との密貿易の拠点とするため、鳥島に砂糖きび農園と製糖工場を建設する事業。`,
+            `セメント工業の原料を確保するため、鳥島の海底から石灰石を採掘する事業。`
+          ],
+          explanation: `玉置半右衛門の鳥島事業は大成功を収めましたが、乱獲によりアホウドリが激減し、さらに1902年の噴火で島民全員が犠牲となる悲劇も起きました。`
+        }
+      },
+      {
+        id: `e11`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問26`,
+        question: `尖閣諸島は1968年になって急に台湾と中華人民共和国が領有権を主張しはじめた。それはどうしてか。`,
+        fullAnswer: `1968年に国連の機関であるECAFE（アジア極東経済委員会）が行った東シナ海の海底調査により、尖閣諸島周辺の海域に豊富な海底石油や天然ガスが埋蔵されている可能性が高いと報告されたため。`,
+        clozeTokens: [
+          `1968年に国連の機関である`,
+          { key: `ECAFE（アジア極東経済委員会）` },
+          `が行った東シナ海の海底調査により、尖閣諸島周辺の海域に豊富な`,
+          { key: `海底石油や天然ガス` },
+          `が埋蔵されている可能性が高いと報告されたため。`
+        ],
+        quiz: {
+          prompt: `1968年になって急に台湾や中国が尖閣諸島の領有権を主張し始めた直接のきっかけは何か。`,
+          correct: `国連機関（ECAFE）の海底調査により、尖閣諸島周辺海域に石油・天然ガスが埋蔵されている可能性が指摘されたこと。`,
+          dummies: [
+            `1968年に小笠原返還協定が発効し、尖閣諸島が同時に日本に返還されたこと。`,
+            `1968年に日本政府が尖閣諸島に陸上自衛隊の駐屯地を新設したこと。`,
+            `1968年に古賀辰四郎が魚釣島でのアホウドリ羽毛採取事業を新たに開始したこと。`
+          ],
+          explanation: `1895年の日本編入から1968年まで約70年以上にわたり、中国・台湾から領有権に関する異議は唱えられていませんでした。`
+        }
+      },
+      {
+        id: `e12`,
+        cat: `北方領土・歴史・交通`,
+        sourceNo: `問27`,
+        question: `日本政府の見解では、北方四島問題及び竹島問題と尖閣諸島の問題は、性質が大きく異なるとしている。どう異なるのか。`,
+        fullAnswer: `北方四島と竹島はともに日本の固有の領土でありながら外国（ロシア・韓国）によって不法に占拠されているため「解決すべき領土問題が存在する」としているのに対し、尖閣諸島は歴史的にも国際法上も日本固有の領土であり現に日本が有効に支配しているため「解決すべき領有権の問題はそもそも存在しない」としている点。`,
+        clozeTokens: [
+          `北方四島と竹島はともに日本の固有の領土でありながら外国（ロシア・韓国）によって不法に占拠されているため「`,
+          { key: `解決すべき領土問題が存在する` },
+          `」としているのに対し、尖閣諸島は歴史的にも国際法上も日本固有の領土であり現に日本が`,
+          { key: `有効に支配` },
+          `しているため「`,
+          { key: `解決すべき領有権の問題はそもそも存在しない` },
+          `」としている点。`
+        ],
+        quiz: {
+          prompt: `北方四島・竹島と尖閣諸島に対する日本政府の公式見解の違いとして正しいものはどれか。`,
+          correct: `北方四島と竹島には「解決すべき領土問題が存在する」とする一方、尖閣諸島は有効支配しているため「解決すべき領有権の問題は存在しない」としている。`,
+          dummies: [
+            `北方四島のみを固有の領土と認め、竹島と尖閣諸島については国際司法裁判所の仲裁に委ねる方針をとっている。`,
+            `尖閣諸島には解決すべき領土問題が存在するが、竹島はすでに日韓基本条約で韓国領として確定したとしている。`,
+            `北方四島・竹島・尖閣諸島の3つとも、現在日本政府が有効支配している点では完全に同じ性質としている。`
+          ],
+          explanation: `この「そもそも領有権の問題が存在するか否か（実効支配しているか外国に占拠されているか）」の区別はテスト最頻出の記述ポイントです。`
+        }
+      },
+      {
+        id: `e13`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問31`,
+        question: `海洋プレートが移動して大陸プレートの下に沈みこむ時、海洋プレート上の石灰石は、海底にたまった砂や泥とともにどうなるか。また、こうしてできた地層を地学では何と呼ぶか。`,
+        fullAnswer: `海洋プレート上の石灰石は、海底にたまった砂や泥とともにすべてマントルへ沈み込むのではなく、大陸プレートの縁にはぎ取られて付け加えられる。こうしてできた地層を地学では付加体と呼ぶ。`,
+        clozeTokens: [
+          `海洋プレート上の石灰石は、海底にたまった砂や泥とともにすべてマントルへ沈み込むのではなく、大陸プレートの縁に`,
+          { key: `はぎ取られて付け加えられる` },
+          `。こうしてできた地層を地学では`,
+          { key: `付加体` },
+          `と呼ぶ。`
+        ],
+        quiz: {
+          prompt: `海洋プレートの沈み込みに伴い、石灰石や砂・泥がたどる過程と地層の名称の正しい組み合わせはどれか。`,
+          correct: `大陸プレートの縁にはぎ取られて付け加えられ、「付加体」と呼ばれる地層になる。`,
+          dummies: [
+            `すべてマントル深部まで沈み込んで完全に溶解し、「海嶺」と呼ばれる地層になる。`,
+            `海面上に押し出されてそのまま環状の島となり、「ドリーネ」と呼ばれる地層になる。`,
+            `水平方向にすれ違いながら変成作用を受け、「トランスフォーム断層」と呼ばれる地層になる。`
+          ],
+          explanation: `海洋の生物礁（石灰岩）が付加体に取り込まれ、後の地殻変動で陸上に隆起したため、日本の山間部（秋吉台や武甲山など）で石灰石が採掘できます。`
+        }
+      },
+      {
+        id: `e14`,
+        cat: `プレート・地形・石灰石`,
+        sourceNo: `問35`,
+        question: `アイスランドで見られる地形Ｌ（水深の大きな湾）は、この国に北極、南極に次ぐ規模で存在する何のどういう作用で形成されたものか。（共通テストより）`,
+        fullAnswer: `北極・南極に次ぐ規模で存在する氷河の侵食作用によってできた細長いＵ字谷が、氷河の消失・海面上昇により沈水して形成された湾（フィヨルド）である。`,
+        clozeTokens: [
+          `北極・南極に次ぐ規模で存在する`,
+          { key: `氷河の侵食作用` },
+          `によってできた細長いＵ字谷が、氷河の消失・海面上昇により`,
+          { key: `沈水` },
+          `して形成された湾（`,
+          { key: `フィヨルド` },
+          `）である。`
+        ],
+        quiz: {
+          prompt: `アイスランドの沿岸に見られる水深の大きな湾（Ｌ）の成因として正しいものはどれか。`,
+          correct: `氷河の侵食作用によって削られた深い谷が、その後の海面上昇などで沈水してできたフィヨルド。`,
+          dummies: [
+            `炭酸カルシウムを含む石灰岩が雨水に溶食されて地表が陥没してできたカルスト地形。`,
+            `広がるプレート境界で地殻が引き裂かれて陥没した地溝（ギャオ）に直接海水が流入したもの。`,
+            `河川の下流で土砂が堆積し、沈水してできたリアス海岸の深い入り江。`
+          ],
+          explanation: `アイスランドの地形では、フィヨルド（氷河の侵食＋沈水）、海岸段丘（氷河消失後の隆起）、ギャオ（プレートの拡大）の区別が問われます。`
+        }
+      },
+      {
+        id: `e15`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問38`,
+        question: `インドのどの紙幣にも描かれている輪のシンボル（法輪）にはどういう意味がこめられているか。また誰がこの徴（しるし）を刻んだ柱をインド各地に建てたか。`,
+        fullAnswer: `絶え間ない前進と永遠の真理（法・正義）の象徴という意味がこめられており、古代マウリヤ朝のアショーカ王がこの徴を刻んだ石柱（アショーカ王柱）をインド各地に建てた。`,
+        clozeTokens: [
+          `絶え間ない`,
+          { key: `前進と永遠の真理（法・正義）` },
+          `の象徴という意味がこめられており、古代マウリヤ朝の`,
+          { key: `アショーカ王` },
+          `がこの徴を刻んだ石柱（アショーカ王柱）をインド各地に建てた。`
+        ],
+        quiz: {
+          prompt: `インド紙幣や国旗の法輪（チャクラ）が表す意味と、それを各地の柱に刻んだ人物の組み合わせとして正しいものはどれか。`,
+          correct: `絶え間ない前進と真理（法）の象徴 ／ アショーカ王`,
+          dummies: [
+            `イスラム教との和解と団結の象徴 ／ マハトマ・ガンディー`,
+            `海運貿易と経済的繁栄の象徴 ／ アクバル帝`,
+            `ヒンドゥー教の輪廻転生と戦勝の象徴 ／ ネール首相`
+          ],
+          explanation: `インド国旗中央の紺色のチャクラ（24本のスポーク）は、サルナートのアショーカ王柱の獅子柱頭にある法輪に由来します。`
+        }
+      },
+      {
+        id: `e16`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問42`,
+        question: `アメリカ合衆国本土では東半分（北東部、中西部、南部）と太平洋岸で人口が相対的に多く、西半分では、太平洋岸を除き人口が相対的に少ない。このような大局的な差をもたらした自然的要因は何か。（2016 東大）`,
+        fullAnswer: `年降水量約500mmのライン（西経100度付近）を境に東半分は湿潤で農業や居住に適しているのに対し、西半分（太平洋岸を除く）はロッキー山脈などの険しい山岳地形と乾燥気候（砂漠・ステップ気候）が広がり、水資源が乏しく農業や都市の発達に適さないため。`,
+        clozeTokens: [
+          `年降水量約500mmのライン（西経100度付近）を境に東半分は湿潤で農業や居住に適しているのに対し、西半分（太平洋岸を除く）は`,
+          { key: `ロッキー山脈` },
+          `などの険しい山岳地形と`,
+          { key: `乾燥気候（砂漠・ステップ気候）` },
+          `が広がり、水資源が乏しく農業や都市の発達に適さないため。`
+        ],
+        quiz: {
+          prompt: `アメリカ合衆国で太平洋岸を除く西半分の人口が東半分に比べて少ない最大の自然的要因は何か。`,
+          correct: `ロッキー山脈などの険しい地形と乾燥気候が広がり、降水量が少なく水資源が乏しいため。`,
+          dummies: [
+            `西半分全域が氷河に覆われた寒冷なツンドラ気候であり、一年中土壌が凍結しているため。`,
+            `西半分は毎年多数のハリケーンが上陸する高温多湿な熱帯雨林気候で居住が困難なため。`,
+            `プレートの広がる境界上に位置し、溶岩流によって土地のすべてが覆われているため。`
+          ],
+          explanation: `西経100度線がほぼ年降水量500mmの境界線と一致し、これより東は湿潤、西は乾燥（内陸盆地・グレートプレーンズ西部）となります。`
+        }
+      },
+      {
+        id: `e17`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問42`,
+        question: `太平洋岸を除く西半分では、人口が全体として少ないが、Ａ（フェニックス等）・Ｂ（デンバー等）のように人口密度が高い地域も例外的に認められる。このような地域の発生に寄与した社会的、自然的要因を一つずつ挙げよ。（2016 東大）`,
+        fullAnswer: `自然的要因としては、周辺の山脈（ロッキー山脈など）の雪解け水やコロラド川などの外来河川、地下水が利用可能で水資源を得られたこと。社会的要因としては、灌漑農業の発達やダム建設による水・電力の供給、航空機産業や先端技術産業の誘致、あるいは観光・保養地としての開発や交通の要衝として発展したこと。`,
+        clozeTokens: [
+          `自然的要因としては、周辺の山脈（ロッキー山脈など）の`,
+          { key: `雪解け水や外来河川・地下水` },
+          `が利用可能で水資源を得られたこと。社会的要因としては、`,
+          { key: `灌漑農業の発達やダム建設` },
+          `による水・電力の供給、`,
+          { key: `航空機産業や先端技術産業` },
+          `の誘致、あるいは観光・保養地としての開発や交通の要衝として発展したこと。`
+        ],
+        quiz: {
+          prompt: `アメリカ西部の乾燥・山岳地域の中で、例外的に人口密度が高い地域（フェニックスやデンバーなど）が形成された要因の組み合わせとして正しいものはどれか。`,
+          correct: `自然的要因：山脈の雪解け水や外来河川・地下水の利用 ／ 社会的要因：ダム・灌漑整備や航空機・先端産業の誘致`,
+          dummies: [
+            `自然的要因：年中豊富なモンスーンによる降水量 ／ 社会的要因：大西洋岸への木材輸出港としての発達`,
+            `自然的要因：カルスト地形の鍾乳洞に溜まる雨水 ／ 社会的要因：重厚長大型の鉄鋼・石炭工業の集中`,
+            `自然的要因：沖合の暖流と寒流の潮目による豊かな漁場 ／ 社会的要因：サンベルトからの人口流出`
+          ],
+          explanation: `乾燥地でも「外からの水（雪解け水・コロラド川・地下水）」という自然的条件と、「ダム・灌漑・空調普及・先端産業誘致」という社会的条件が揃うと大都市が成立します。`
+        }
+      },
+      {
+        id: `e18`,
+        cat: `世界地誌・海洋`,
+        sourceNo: `問43`,
+        question: `最近の基準では大陸棚の縁辺部が200海里以上であることを地形・地質的に裏付けることができれば、最大350海里か、2500m等深線から100海里のいずれか遠い方までを排他的経済水域と同等とすることができるようになった。なぜ地形・地質的な裏付けがあれば広げることができるようにしたのか、権利について触れながら3行以内で述べよ。（2008 東大）`,
+        fullAnswer: `排他的経済水域では沿岸国に海底の鉱物資源や水産資源などを探査・開発する主権的権利が認められており、大陸棚は陸地の自然な延長として海底の地形・地質が連続しているため、陸地と地質的に連続していることが証明されれば、沿岸国がその海底資源を管理・開発する権利を認めるのが妥当とされたから。`,
+        clozeTokens: [
+          `排他的経済水域では沿岸国に海底の鉱物資源や水産資源などを探査・開発する`,
+          { key: `主権的権利` },
+          `が認められており、大陸棚は`,
+          { key: `陸地の自然な延長` },
+          `として海底の地形・地質が連続しているため、陸地と地質的に連続していることが証明されれば、沿岸国がその`,
+          { key: `海底資源を管理・開発する権利` },
+          `を認めるのが妥当とされたから。`
+        ],
+        quiz: {
+          prompt: `大陸棚が200海里を超えて延長できると認められた国際法上の考え方として最も適切なものはどれか。`,
+          correct: `大陸棚は陸地の自然な延長であるため、地質的連続性が証明されれば、排他的経済水域と同様に沿岸国が海底資源を探査・開発する主権的権利を認めるべきとされたから。`,
+          dummies: [
+            `大陸棚の水深はすべて2500mより深いため、外国の潜水艦が航行できないように軍事的な領海を広げる必要があったから。`,
+            `大陸棚の上を暖流と寒流が流れているため、沿岸国が魚類の回遊ルートをすべて独占して管理するため。`,
+            `サンゴ礁が環礁に変化して水没した場合でも、元の島の領土権を永久に保全するための特例措置だから。`
+          ],
+          explanation: `「陸地の自然な延長（地質的連続性）」と「海底資源の探査・開発に関する沿岸国の主権的権利」の2点が東大論述の採点ポイントです。`
+        }
+      }
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT (notebookAppApi + Memory Fallback)
+       ========================================================================= */
+    let appState = {
+      activeTab: `terms`,
+      masteredIds: [],
+      revealedTermIds: [],
+      quizAnswers: {}, // { [id]: selectedChoiceText }
+      quizSeed: 1,
+      revealedClozeKeys: {}, // { [essayId_idx]: true }
+      essayQuizAnswers: {} // { [essayId]: selectedChoiceText }
+    };
+
+    function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeTab: saved.activeTab || `terms`,
+              masteredIds: Array.isArray(saved.masteredIds) ? saved.masteredIds : [],
+              revealedTermIds: Array.isArray(saved.revealedTermIds) ? saved.revealedTermIds : [],
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {},
+              quizSeed: typeof saved.quizSeed === `number` ? saved.quizSeed : 1,
+              revealedClozeKeys: saved.revealedClozeKeys && typeof saved.revealedClozeKeys === `object` ? saved.revealedClozeKeys : {},
+              essayQuizAnswers: saved.essayQuizAnswers && typeof saved.essayQuizAnswers === `object` ? saved.essayQuizAnswers : {}
+            };
+          }
+        } catch (e) {
+          // ignore
+        }
+      }
+    }
+
+    /* Deterministic pseudo-random shuffle using seed + id */
+    function seededShuffle(arr, seedStr) {
+      const copy = arr.slice();
+      let h = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h = ((h << 5) - h + seedStr.charCodeAt(i)) | 0;
+      }
+      for (let i = copy.length - 1; i > 0; i--) {
+        h = (Math.imul(1664525, h) + 1013904223) | 0;
+        const j = Math.abs(h) % (i + 1);
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    /* =========================================================================
+       TAB NAVIGATION
+       ========================================================================= */
+    function switchTab(tabKey) {
+      const tabs = [`terms`, `quiz`, `essays`, `csv`, `diagrams`];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(`tab-btn-` + t);
+        const panel = document.getElementById(`panel-` + t);
+        if (btn) {
+          btn.classList.toggle(`is-active`, t === tabKey);
+          btn.setAttribute(`aria-selected`, t === tabKey ? `true` : `false`);
+        }
+        if (panel) {
+          panel.classList.toggle(`is-active`, t === tabKey);
+        }
+      });
+      appState.activeTab = tabKey;
+      saveAppState();
+      if (tabKey === `csv`) {
+        updateCsvPreview();
+      }
+    }
+
+    /* =========================================================================
+       STATS UPDATER
+       ========================================================================= */
+    function updateStats() {
+      const totalTerms = TERMS_DATA.length;
+      const masteredCount = appState.masteredIds.length;
+      const termPct = totalTerms > 0 ? Math.round((masteredCount / totalTerms) * 100) : 0;
+
+      const elTermVal = document.getElementById(`stat-term-mastered`);
+      const elTermPct = document.getElementById(`stat-term-pct`);
+      const elCountTerms = document.getElementById(`count-terms`);
+      const elCountQuiz = document.getElementById(`count-quiz`);
+      if (elTermVal) elTermVal.textContent = masteredCount + ` / ` + totalTerms;
+      if (elTermPct) elTermPct.textContent = `進捗率 ` + termPct + `%`;
+      if (elCountTerms) elCountTerms.textContent = String(totalTerms);
+      if (elCountQuiz) elCountQuiz.textContent = String(totalTerms);
+
+      let quizAnswered = 0;
+      let quizCorrect = 0;
+      TERMS_DATA.forEach(function (item) {
+        const ans = appState.quizAnswers[item.id];
+        if (ans) {
+          quizAnswered++;
+          if (ans === item.answer) quizCorrect++;
+        }
+      });
+      const quizPct = quizAnswered > 0 ? Math.round((quizCorrect / quizAnswered) * 100) : 0;
+      const elQuizScore = document.getElementById(`stat-quiz-score`);
+      const elQuizPct = document.getElementById(`stat-quiz-pct`);
+      if (elQuizScore) elQuizScore.textContent = quizCorrect + ` / ` + quizAnswered;
+      if (elQuizPct) elQuizPct.textContent = quizAnswered > 0 ? `正答率 ` + quizPct + `%` : `未回答`;
+    }
+
+    /* =========================================================================
+       TAB 1: 一問一答カード RENDERING
+       ========================================================================= */
+    function renderTerms() {
+      const container = document.getElementById(`terms-container`);
+      if (!container) return;
+
+      const catEl = document.getElementById(`filter-term-cat`);
+      const statusEl = document.getElementById(`filter-term-status`);
+      const searchEl = document.getElementById(`search-term`);
+
+      const catFilter = catEl ? catEl.value : `all`;
+      const statusFilter = statusEl ? statusEl.value : `all`;
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+
+      const filtered = TERMS_DATA.filter(function (item) {
+        if (catFilter !== `all` && item.cat !== catFilter) return false;
+        const isMastered = appState.masteredIds.indexOf(item.id) !== -1;
+        if (statusFilter === `mastered` && !isMastered) return false;
+        if (statusFilter === `unmastered` && isMastered) return false;
+        if (query) {
+          const hay = (item.question + ` ` + item.answer + ` ` + item.explanation).toLowerCase();
+          if (hay.indexOf(query) === -1) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="panel"><p class="subtitle">条件に一致する問題が見つかりません。フィルターまたは検索語を変更してください。</p></div>`;
+        return;
+      }
+
+      const htmlParts = filtered.map(function (item) {
+        const isRevealed = appState.revealedTermIds.indexOf(item.id) !== -1;
+        const isMastered = appState.masteredIds.indexOf(item.id) !== -1;
+        return `
+          <article class="term-card" id="card-${item.id}">
+            <div>
+              <div class="card-head">
+                <span class="badge badge-term">✅ 一問一答 / ${escapeHtml(item.cat)}</span>
+                <span class="card-meta">${escapeHtml(item.sourceNo)} (${escapeHtml(item.id.toUpperCase())})</span>
+              </div>
+              <p class="card-question" style="margin-top: var(--space-sm);">${escapeHtml(item.question)}</p>
+            </div>
+            <div class="answer-box ${isRevealed ? `` : `is-hidden`}" id="ansbox-${item.id}">
+              <button type="button" class="answer-mask-btn" onclick="toggleTermAnswer('${item.id}')">タップして解答を表示</button>
+              <div class="answer-reveal">
+                <p class="answer-term-text">${escapeHtml(item.answer)}</p>
+                <p class="answer-exp">${escapeHtml(item.explanation)}</p>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn" onclick="toggleTermAnswer('${item.id}')">${isRevealed ? `答えを隠す` : `答えを見る`}</button>
+              <button type="button" class="mastery-btn ${isMastered ? `is-mastered` : ``}" onclick="toggleMastered('${item.id}')">
+                ${isMastered ? `✓ 習得済み` : `未習得としてマーク`}
+              </button>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = htmlParts.join(``);
+    }
+
+    function toggleTermAnswer(id) {
+      const idx = appState.revealedTermIds.indexOf(id);
+      if (idx === -1) {
+        appState.revealedTermIds.push(id);
+      } else {
+        appState.revealedTermIds.splice(idx, 1);
+      }
+      saveAppState();
+      renderTerms();
+    }
+
+    function toggleAllTermAnswers(show) {
+      if (show) {
+        appState.revealedTermIds = TERMS_DATA.map(function (d) { return d.id; });
+      } else {
+        appState.revealedTermIds = [];
+      }
+      saveAppState();
+      renderTerms();
+    }
+
+    function toggleMastered(id) {
+      const idx = appState.masteredIds.indexOf(id);
+      if (idx === -1) {
+        appState.masteredIds.push(id);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      saveAppState();
+      updateStats();
+      renderTerms();
+    }
+
+    /* =========================================================================
+       TAB 2: 用語4択 RENDERING
+       ========================================================================= */
+    function renderQuizList() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const catEl = document.getElementById(`filter-quiz-cat`);
+      const modeEl = document.getElementById(`quiz-mode`);
+      const catFilter = catEl ? catEl.value : `all`;
+      const mode = modeEl ? modeEl.value : `all`;
+
+      let items = TERMS_DATA.filter(function (item) {
+        return catFilter === `all` || item.cat === catFilter;
+      });
+
+      if (mode === `random10`) {
+        items = seededShuffle(items, `quizlist_` + appState.quizSeed).slice(0, 10);
+      }
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="panel"><p class="subtitle">該当する問題がありません。</p></div>`;
+        return;
+      }
+
+      const labels = [`ア`, `イ`, `ウ`, `エ`];
+      const htmlParts = items.map(function (item, idx) {
+        const allChoices = seededShuffle([item.answer].concat(item.dummies), item.id + `_` + appState.quizSeed);
+        const userAns = appState.quizAnswers[item.id];
+        const hasAnswered = Boolean(userAns);
+        const isUserCorrect = userAns === item.answer;
+
+        const choicesHtml = allChoices.map(function (ch, cIdx) {
+          let cls = `choice-btn`;
+          if (hasAnswered) {
+            if (ch === item.answer) cls += ` is-correct`;
+            else if (ch === userAns) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerTermQuiz('${item.id}', ${cIdx})">
+              <span class="choice-index">${labels[cIdx]}</span>
+              <span>${escapeHtml(ch)}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered
+          ? `<div class="quiz-feedback ${isUserCorrect ? `is-correct` : `is-wrong`}">
+               <strong>${isUserCorrect ? `⭕ 正解！` : `❌ 不正解（正解：${escapeHtml(item.answer)}）`}</strong>
+               <p style="margin: var(--space-xs) 0 0 0;">${escapeHtml(item.explanation)}</p>
+             </div>`
+          : ``;
+
+        return `
+          <article class="quiz-card">
+            <div class="card-head">
+              <span class="badge badge-quiz">❓ 4択問題 / ${escapeHtml(item.cat)}</span>
+              <span class="card-meta">第${idx + 1}問（${escapeHtml(item.sourceNo)}）</span>
+            </div>
+            <p class="card-question">${escapeHtml(item.question)}</p>
+            <div class="choices-grid">${choicesHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      });
+
+      container.innerHTML = htmlParts.join(``);
+    }
+
+    function answerTermQuiz(id, choiceIndex) {
+      const item = TERMS_DATA.find(function (t) { return t.id === id; });
+      if (!item) return;
+      const allChoices = seededShuffle([item.answer].concat(item.dummies), item.id + `_` + appState.quizSeed);
+      const choiceText = allChoices[choiceIndex];
+      if (typeof choiceText !== `string`) return;
+      appState.quizAnswers[id] = choiceText;
+      saveAppState();
+      updateStats();
+      renderQuizList();
+    }
+
+    function reshuffleQuizzes() {
+      appState.quizSeed = appState.quizSeed + 1;
+      saveAppState();
+      renderQuizList();
+    }
+
+    function clearQuizAnswers() {
+      appState.quizAnswers = {};
+      saveAppState();
+      updateStats();
+      renderQuizList();
+    }
+
+    /* =========================================================================
+       TAB 3: 記述問題（長文・穴埋め・4択） RENDERING
+       ========================================================================= */
+    function renderEssays() {
+      const container = document.getElementById(`essays-container`);
+      if (!container) return;
+
+      const catEl = document.getElementById(`filter-essay-cat`);
+      const catFilter = catEl ? catEl.value : `all`;
+
+      const filtered = ESSAYS_DATA.filter(function (e) {
+        return catFilter === `all` || e.cat === catFilter;
+      });
+
+      const labels = [`ア`, `イ`, `ウ`, `エ`];
+
+      const htmlParts = filtered.map(function (essay, idx) {
+        /* ② Cloze HTML */
+        let blankCounter = 0;
+        const clozeHtml = essay.clozeTokens.map(function (tok) {
+          if (typeof tok === `string`) return escapeHtml(tok);
+          const bIdx = blankCounter++;
+          const clozeKey = essay.id + `_` + bIdx;
+          const isOpen = Boolean(appState.revealedClozeKeys[clozeKey]);
+          return `<button type="button" class="cloze-blank ${isOpen ? `is-revealed` : ``}" onclick="toggleClozeBlank('${clozeKey}')">${isOpen ? escapeHtml(tok.key) : `（ ${bIdx + 1} ）`}</button>`;
+        }).join(``);
+
+        /* ③ 4-choice Quiz HTML */
+        const q = essay.quiz;
+        const shuffledChoices = seededShuffle([q.correct].concat(q.dummies), essay.id + `_eq_` + appState.quizSeed);
+        const userAns = appState.essayQuizAnswers[essay.id];
+        const hasAnswered = Boolean(userAns);
+        const isCorrect = userAns === q.correct;
+
+        const choicesHtml = shuffledChoices.map(function (ch, cIdx) {
+          let cls = `choice-btn`;
+          if (hasAnswered) {
+            if (ch === q.correct) cls += ` is-correct`;
+            else if (ch === userAns) cls += ` is-wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerEssayQuiz('${essay.id}', ${cIdx})">
+              <span class="choice-index">${labels[cIdx]}</span>
+              <span>${escapeHtml(ch)}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const eqFeedback = hasAnswered
+          ? `<div class="quiz-feedback ${isCorrect ? `is-correct` : `is-wrong`}">
+               <strong>${isCorrect ? `⭕ 正解！` : `❌ 不正解`}</strong>
+               <p style="margin: var(--space-xs) 0 0 0;">${escapeHtml(q.explanation)}</p>
+             </div>`
+          : ``;
+
+        return `
+          <article class="essay-card">
+            <div class="card-head">
+              <span class="badge badge-essay">📝 記述問題 / ${escapeHtml(essay.cat)}</span>
+              <span class="card-meta">${escapeHtml(essay.sourceNo)}（記述${idx + 1}）</span>
+            </div>
+            <p class="card-question">${escapeHtml(essay.question)}</p>
+
+            <div class="essay-patterns">
+              <div class="pattern-block">
+                <p class="pattern-title">① 完全長文解答例（要約・省略なしの模範全文）</p>
+                <p class="essay-full-text">${escapeHtml(essay.fullAnswer)}</p>
+              </div>
+
+              <div class="pattern-block">
+                <p class="pattern-title">
+                  <span>② 穴埋めタイプ（空欄をクリックして重要語句を確認）</span>
+                </p>
+                <p class="cloze-text">${clozeHtml}</p>
+              </div>
+
+              <div class="pattern-block">
+                <p class="pattern-title">③ 4択タイプ（記述の核心ポイントを選択）</p>
+                <p style="margin: 0; font-weight: 500;">${escapeHtml(q.prompt)}</p>
+                <div class="choices-grid">${choicesHtml}</div>
+                ${eqFeedback}
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = htmlParts.join(``);
+    }
+
+    function toggleClozeBlank(clozeKey) {
+      if (appState.revealedClozeKeys[clozeKey]) {
+        delete appState.revealedClozeKeys[clozeKey];
+      } else {
+        appState.revealedClozeKeys[clozeKey] = true;
+      }
+      saveAppState();
+      renderEssays();
+    }
+
+    function toggleAllCloze(show) {
+      if (show) {
+        ESSAYS_DATA.forEach(function (essay) {
+          let bIdx = 0;
+          essay.clozeTokens.forEach(function (tok) {
+            if (typeof tok !== `string`) {
+              appState.revealedClozeKeys[essay.id + `_` + bIdx] = true;
+              bIdx++;
+            }
+          });
+        });
+      } else {
+        appState.revealedClozeKeys = {};
+      }
+      saveAppState();
+      renderEssays();
+    }
+
+    function answerEssayQuiz(essayId, choiceIndex) {
+      const essay = ESSAYS_DATA.find(function (e) { return e.id === essayId; });
+      if (!essay) return;
+      const q = essay.quiz;
+      const shuffledChoices = seededShuffle([q.correct].concat(q.dummies), essay.id + `_eq_` + appState.quizSeed);
+      const choiceText = shuffledChoices[choiceIndex];
+      if (typeof choiceText !== `string`) return;
+      appState.essayQuizAnswers[essayId] = choiceText;
+      saveAppState();
+      renderEssays();
+    }
+
+    /* =========================================================================
+       TAB 4: CSV EXPORT (暗記メーカー最適化)
+       ========================================================================= */
+    function csvEscape(val) {
+      const s = String(val).replace(/\r?\n/g, ` `);
+      return `"` + s.replace(/"/g, `""`) + `"`;
+    }
+
+    function buildCsvContent() {
+      const typeEl = document.getElementById(`csv-type-select`);
+      const fmtEl = document.getElementById(`csv-format-select`);
+      const csvType = typeEl ? typeEl.value : `terms`;
+      const csvFmt = fmtEl ? fmtEl.value : `ankimaker`;
+
+      const rows = [];
+
+      if (csvType === `terms`) {
+        rows.push([`question`, `answers`, `explanation`].map(csvEscape).join(`,`));
+        TERMS_DATA.forEach(function (t) {
+          rows.push([t.question, t.answer, `[` + t.sourceNo + `] ` + t.explanation].map(csvEscape).join(`,`));
+        });
+      } else {
+        if (csvFmt === `ankimaker`) {
+          rows.push([`question`, `answers`, `choice1`, `choice2`, `choice3`, `choice4`, `explanation`].map(csvEscape).join(`,`));
+        } else {
+          rows.push([`問題`, `正解`, `ダミー1`, `ダミー2`, `ダミー3`, `解説`].map(csvEscape).join(`,`));
+        }
+
+        const addQuizRow = function (qText, correct, dummies, exp) {
+          if (csvFmt === `ankimaker`) {
+            const shuffled = seededShuffle([correct].concat(dummies), qText.slice(0, 12));
+            rows.push([qText, correct, shuffled[0], shuffled[1], shuffled[2], shuffled[3], exp].map(csvEscape).join(`,`));
+          } else {
+            rows.push([qText, correct, dummies[0], dummies[1], dummies[2], exp].map(csvEscape).join(`,`));
+          }
+        };
+
+        if (csvType === `quiz-terms` || csvType === `quiz-all`) {
+          TERMS_DATA.forEach(function (t) {
+            addQuizRow(t.question, t.answer, t.dummies, `[` + t.sourceNo + `] ` + t.explanation);
+          });
+        }
+        if (csvType === `quiz-essays` || csvType === `quiz-all`) {
+          ESSAYS_DATA.forEach(function (e) {
+            addQuizRow(e.quiz.prompt, e.quiz.correct, e.quiz.dummies, `[` + e.sourceNo + `記述] ` + e.quiz.explanation);
+          });
+        }
+      }
+
+      return {
+        text: rows.join(`\n`),
+        count: rows.length - 1,
+        type: csvType
+      };
+    }
+
+    function updateCsvPreview() {
+      const area = document.getElementById(`csv-output-area`);
+      const countEl = document.getElementById(`csv-row-count`);
+      const fmtEl = document.getElementById(`csv-format-select`);
+      const typeEl = document.getElementById(`csv-type-select`);
+      if (fmtEl && typeEl) {
+        fmtEl.disabled = (typeEl.value === `terms`);
+      }
+      const res = buildCsvContent();
+      if (area) area.value = res.text;
+      if (countEl) countEl.textContent = String(res.count);
+    }
+
+    function copyCsvToClipboard() {
+      const area = document.getElementById(`csv-output-area`);
+      const msg = document.getElementById(`csv-status-msg`);
+      if (!area) return;
+      area.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(area.value).then(function () {
+          if (msg) msg.textContent = `クリップボードにコピーしました（` + document.getElementById(`csv-row-count`).textContent + `問分）`;
+        }).catch(function () {
+          document.execCommand(`copy`);
+          if (msg) msg.textContent = `コピーを実行しました。`;
+        });
+      } else {
+        document.execCommand(`copy`);
+        if (msg) msg.textContent = `コピーを実行しました。`;
+      }
+    }
+
+    function downloadCsvFile() {
+      const res = buildCsvContent();
+      const filename = `chiri_sogo_test3_` + res.type + `.csv`;
+      const msg = document.getElementById(`csv-status-msg`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: `\uFEFF` + res.text,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        if (msg) msg.textContent = filename + ` をダウンロードしました。`;
+      } else {
+        const blob = new Blob([`\uFEFF` + res.text], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (msg) msg.textContent = filename + ` をダウンロードしました。`;
+      }
+    }
+
+    /* =========================================================================
+       TAB 5: 穴埋め候補＆図表
+       ========================================================================= */
+    function renderWordBank() {
+      const grid = document.getElementById(`word-bank-grid`);
+      const catEl = document.getElementById(`wordbank-cat`);
+      if (!grid) return;
+      const cat = catEl ? catEl.value : `all`;
+
+      const filtered = TERMS_DATA.filter(function (t) {
+        return cat === `all` || t.cat === cat;
+      });
+
+      grid.innerHTML = filtered.map(function (t) {
+        return `<button type="button" class="word-chip" onclick="showWordDetail('${t.id}', this)">${escapeHtml(t.answer)}</button>`;
+      }).join(``);
+    }
+
+    function showWordDetail(id, btnEl) {
+      const box = document.getElementById(`word-detail-box`);
+      const item = TERMS_DATA.find(function (t) { return t.id === id; });
+      const allChips = document.querySelectorAll(`.word-chip`);
+      allChips.forEach(function (c) { c.classList.remove(`is-selected`); });
+      if (btnEl) btnEl.classList.add(`is-selected`);
+      if (box && item) {
+        box.innerHTML = `
+          <p class="kicker" style="margin-bottom: var(--space-xs);">${escapeHtml(item.cat)} / ${escapeHtml(item.sourceNo)}</p>
+          <p style="margin: 0 0 var(--space-xs) 0; font-weight: 700; color: var(--term-accent);">${escapeHtml(item.answer)}</p>
+          <p style="margin: 0 0 var(--space-xs) 0; font-weight: 500;">問：${escapeHtml(item.question)}</p>
+          <p style="margin: 0; color: var(--on-surface-variant);">解説：${escapeHtml(item.explanation)}</p>
+        `;
+      }
+    }
+
+    function setReefStage(stageIdx) {
+      const island = document.getElementById(`reef-island`);
+      const coralL = document.getElementById(`reef-coral-left`);
+      const coralR = document.getElementById(`reef-coral-right`);
+      const title = document.getElementById(`reef-stage-label`);
+      const sub = document.getElementById(`reef-lagoon-label`);
+
+      for (let i = 0; i < 3; i++) {
+        const b = document.getElementById(`reef-btn-` + i);
+        if (b) b.classList.toggle(`is-active`, i === stageIdx);
+      }
+
+      if (!island || !coralL || !coralR || !title || !sub) return;
+
+      if (stageIdx === 0) {
+        island.setAttribute(`points`, `210,240 280,55 360,55 430,240`);
+        coralL.setAttribute(`d`, `M242,95 L263,95 L248,145 L228,145 Z`);
+        coralR.setAttribute(`d`, `M377,95 L398,95 L412,145 L392,145 Z`);
+        title.textContent = `① 裾礁：島の周囲に直接サンゴ礁が発達`;
+        sub.textContent = `例：沖縄諸島や石垣島の沿岸など`;
+      } else if (stageIdx === 1) {
+        island.setAttribute(`points`, `220,240 295,72 345,72 420,240`);
+        coralL.setAttribute(`d`, `M215,95 L238,95 L235,165 L205,165 Z`);
+        coralR.setAttribute(`d`, `M402,95 L425,95 L435,165 L405,165 Z`);
+        title.textContent = `② 堡礁：島が沈水・縮小し、沖合との間に礁湖（ラグーン）が形成`;
+        sub.textContent = `代表例：オーストラリアのグレートバリアリーフ（全長約2,000km）`;
+      } else {
+        island.setAttribute(`points`, `230,240 295,125 345,125 410,240`);
+        coralL.setAttribute(`d`, `M190,95 L215,95 L220,185 L185,185 Z`);
+        coralR.setAttribute(`d`, `M425,95 L450,95 L455,185 L420,185 Z`);
+        title.textContent = `③ 環礁：島は完全に海面下に水没し、環状のサンゴ礁だけが残る`;
+        sub.textContent = `代表例：沖ノ鳥島、パラオ（ペリリュー島周辺など）、ツバル`;
+      }
+    }
+
+    /* =========================================================================
+       INLINE 2-STEP RESET
+       ========================================================================= */
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押すと全記録をリセット`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `学習記録をリセット`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `学習記録をリセット`;
+      appState.masteredIds = [];
+      appState.revealedTermIds = [];
+      appState.quizAnswers = {};
+      appState.revealedClozeKeys = {};
+      appState.essayQuizAnswers = {};
+      saveAppState();
+      updateStats();
+      renderTerms();
+      renderQuizList();
+      renderEssays();
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      await loadAppState();
+      updateStats();
+      renderTerms();
+      renderQuizList();
+      renderEssays();
+      renderWordBank();
+      updateCsvPreview();
+      switchTab(appState.activeTab || `terms`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
